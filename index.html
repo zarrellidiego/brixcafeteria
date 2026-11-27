@@ -3,107 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0F2A7A">
-<title>Brix | Cafetería de especialidad en Caba</title>
+<meta name="theme-color" content="#FFF8EC">
+<title>Brix | Cafetería de especialidad en CABA</title>
 <meta name="description" content="Brix: café de especialidad, cocktelería, cookies y chipa en Av. Lope de Vega 3136, CABA. Lunes a viernes de 8 a 20 hs, sábados de 9 a 20 hs.">
 <link rel="icon" href="logo.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Brix | Cafetería de especialidad"><meta property="og:description" content="Despertamos la ciudad. Y de paso, a vos también."><meta property="og:image" content="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Brix Cafetería de Especialidad","address":{"@type":"PostalAddress","streetAddress":"Av. Lope de Vega 3136","addressLocality":"Ciudad Autónoma de Buenos Aires","addressCountry":"AR"},"email":"brixcafeteria@gmail.com","sameAs":["https://www.instagram.com/brixcafeteria/"]}</script>
 <style>
 :root{--navy:#0F2A7A;--blue:#2F6BE0;--sky:#DCE8FF;--y:#FFD60A;--o:#FF7A1A;--r:#EF3E36;--cream:#FFF8EC;--ink:#1b1b2a;--rad:24px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;font-size:17px;overflow-x:hidden}
-img{max-width:100%;display:block}a{color:inherit}ul{list-style:none}
+img{max-width:100%;height:auto;display:block}a{color:inherit}ul{list-style:none}
 h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.02;letter-spacing:-.025em}
 :focus-visible{outline:3px solid var(--o);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1100px,100% - 40px);margin-inline:auto}
 section{padding:84px 0;scroll-margin-top:84px}
 .script{font-family:Caveat,cursive;font-weight:700;font-size:1.8rem;line-height:1;color:var(--o);display:block;margin-bottom:8px}
 h2{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:800;color:var(--navy);margin-bottom:14px}
-.sub{max-width:52ch;margin-bottom:34px}
-.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;font:700 1rem 'DM Sans',sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.sub{max-width:52ch;margin-bottom:30px}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border-radius:999px;font:700 1rem 'DM Sans',sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s}
 .btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s;z-index:-1}
 .btn:hover::after{left:130%}.btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.96)}
-.b-y{background:var(--y);color:var(--ink)}.b-n{background:var(--navy);color:#fff}.b-o{border-color:#fff;color:#fff}.b-o:hover{background:#fff;color:var(--navy)}.b-line{border-color:var(--navy);color:var(--navy)}.b-line:hover{background:var(--navy);color:#fff}
+.b-n{background:var(--navy);color:#fff}.b-y{background:var(--y);color:var(--ink)}.b-line{border-color:var(--navy);color:var(--navy)}.b-line:hover{background:var(--navy);color:#fff}
 .acc{display:flex;flex-wrap:wrap;gap:12px}
 
 /* progreso + header */
 .prog{position:fixed;top:0;left:0;right:0;height:5px;z-index:60;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--blue),var(--y),var(--o),var(--r));pointer-events:none}
-header.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;transition:box-shadow .3s}
-header.top.sc{box-shadow:0 8px 24px rgba(15,42,122,.35)}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--navy);border-bottom:2px solid var(--navy);transition:box-shadow .3s}
+header.top.sc{box-shadow:0 8px 24px rgba(15,42,122,.15)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.3rem 'Bricolage Grotesque',sans-serif}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.35rem 'Bricolage Grotesque',sans-serif}
 .brand img{width:44px;height:44px;border-radius:12px;transition:width .3s,height .3s}
 header.sc .brand img{width:36px;height:36px}
 nav{display:flex;gap:24px;font-weight:700;font-size:.95rem}
 nav a{position:relative;text-decoration:none;padding:6px 0 9px}
-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:4px;background:var(--y);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;border-radius:4px;background:var(--o);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 nav a:hover::after{transform:scaleX(.45)}nav a.act::after{transform:scaleX(1)}
 
 /* hero */
-.hero{position:relative;overflow:hidden;color:#fff;padding:64px 0 110px;border-radius:0 0 46px 46px;background:linear-gradient(135deg,#2F6BE0 0%,#0F2A7A 40%,#7a3a6b 72%,#EF3E36 100%)}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(8px)}
-.hero::before{width:520px;height:520px;right:-140px;top:-180px;background:radial-gradient(circle,rgba(255,214,10,.4),transparent 65%);animation:fl 14s ease-in-out infinite}
-.hero::after{width:420px;height:420px;left:-140px;bottom:-200px;background:radial-gradient(circle,rgba(255,122,26,.35),transparent 65%);animation:fl 17s ease-in-out infinite reverse}
-@keyframes fl{50%{transform:translate(-30px,24px) scale(1.12)}}
-.hg{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
-.estado{display:inline-flex;align-items:center;gap:9px;background:rgba(15,42,122,.7);border:1.5px solid rgba(127,214,143,.5);padding:7px 15px;border-radius:999px;font-weight:700;font-size:.92rem;margin-bottom:22px}
-.estado i{position:relative;width:11px;height:11px;border-radius:50%;background:#7fd68f;flex:none}
+.hero{position:relative;overflow:hidden;padding:56px 0 80px;background:radial-gradient(60% 70% at 100% 0,rgba(47,107,224,.25),transparent 70%),radial-gradient(55% 60% at 0 100%,rgba(255,214,10,.4),transparent 70%),radial-gradient(40% 40% at 100% 100%,rgba(239,62,54,.18),transparent 70%),var(--cream)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.estado{display:inline-flex;align-items:center;gap:9px;background:#fff;border:2px solid #7fd68f;color:var(--ink);padding:7px 15px;border-radius:999px;font-weight:700;font-size:.9rem;margin-bottom:22px}
+.estado i{position:relative;width:11px;height:11px;border-radius:50%;background:#2fb344;flex:none}
 .estado i::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 1.8s ease-out infinite}
-.estado.pronto{border-color:rgba(255,200,87,.7)}.estado.pronto i{background:#ffc857}
-.estado.cerrado{background:#3a1f35;border-color:rgba(255,160,150,.5)}.estado.cerrado i{background:#ff8b80}.estado.cerrado i::after{animation:none;opacity:0}
-@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(3.2);opacity:0}}
-.hero h1{font-size:clamp(3.2rem,10vw,7rem);font-weight:800}
-.hero .script{font-size:clamp(2rem,6vw,3.4rem);color:var(--y);margin:6px 0 0}
-.hero p.lead{max-width:34ch;margin:22px 0 28px;font-size:1.2rem}
-.fw{position:relative}
-.fw .pic{width:100%;border-radius:28px;border:4px solid var(--cream);box-shadow:0 24px 48px rgba(0,0,0,.3);transform:rotate(2.5deg) translateY(var(--py,0px));will-change:transform}
-.sello{position:absolute;left:-26px;bottom:42px;width:128px;height:128px;display:grid;place-items:center;text-align:center;font:800 .9rem/1.1 'Bricolage Grotesque',sans-serif;color:var(--ink);background:var(--y);clip-path:polygon(50% 0,60% 12%,75% 6%,78% 22%,94% 25%,88% 40%,100% 50%,88% 60%,94% 75%,78% 78%,75% 94%,60% 88%,50% 100%,40% 88%,25% 94%,22% 78%,6% 75%,12% 60%,0 50%,12% 40%,6% 25%,22% 22%,25% 6%,40% 12%);animation:gira 18s linear infinite}
-.sello span{animation:gira 18s linear infinite reverse;display:block}
-@keyframes gira{to{transform:rotate(360deg)}}
+.estado.pronto{border-color:#ffc857}.estado.pronto i{background:#f0a400}
+.estado.cerrado{border-color:#f3a59e}.estado.cerrado i{background:var(--r)}.estado.cerrado i::after{animation:none;opacity:0}
+@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+.hero h1{font-size:clamp(3.1rem,8.4vw,6.2rem);font-weight:800;color:var(--navy)}
+.hero .mk{display:inline;font:700 clamp(2rem,5vw,3.2rem)/1.4 Caveat,cursive;color:var(--ink);background:linear-gradient(transparent 52%,var(--y) 52%,var(--y) 90%,transparent 90%);padding:0 6px;margin-top:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p.lead{max-width:34ch;margin:24px 0 28px;font-size:1.2rem}
+.col{position:relative;padding-bottom:112%}
+.col::before{content:"";position:absolute;inset:6% 4% 4% 10%;border-radius:46% 54% 50% 50%/50% 46% 54% 50%;background:linear-gradient(135deg,var(--blue),var(--y) 55%,var(--o) 80%,var(--r));opacity:.9}
+.fo{position:absolute;margin:0;border-radius:18px;border:5px solid #fff;box-shadow:0 20px 40px rgba(15,42,122,.3);overflow:hidden;background:#fff}
+.fo img{width:100%}
+.f1{left:2%;top:0;width:62%;transform:rotate(-3.5deg) translateY(var(--py,0px))}
+.f2{right:0;bottom:0;width:38%;transform:rotate(4deg) translateY(calc(var(--py,0px)*-.6))}
+.lg{position:absolute;left:-2%;bottom:7%;width:96px;height:96px;border-radius:24px;border:5px solid #fff;box-shadow:0 14px 28px rgba(15,42,122,.3);transform:rotate(-8deg);background:#fff}
 
-/* datos */
-.datos{position:relative;z-index:2;margin-top:-58px;padding:0}
-.datos ul{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.datos li{background:#fff;border:2px solid var(--navy);border-radius:var(--rad);padding:16px 12px;text-align:center;box-shadow:0 12px 26px rgba(15,42,122,.15)}
-.datos small{display:block;font:700 1.35rem/1 Caveat,cursive;color:var(--o)}
-.datos b{display:block;margin-top:4px;font:700 1.02rem/1.25 'Bricolage Grotesque',sans-serif;color:var(--navy)}
-
-/* cinta */
-.cinta{overflow:hidden;padding:46px 0 0}
-.ci{margin:0 -4%;transform:rotate(-1.6deg);background:var(--navy);color:#fff;padding:14px 0;overflow:hidden;box-shadow:0 10px 24px rgba(15,42,122,.2)}
-.ct{display:flex;width:max-content;white-space:nowrap;animation:cinta 34s linear infinite}
-.ct span{font:italic 800 1.35rem 'Bricolage Grotesque',sans-serif;padding:0 18px}.ct i{font-style:normal;color:var(--y)}
-@keyframes cinta{to{transform:translateX(-50%)}}
+/* franja */
+.franja{background:var(--y);color:var(--ink);border-block:2px solid var(--ink)}
+.fr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;padding:14px 0;font-weight:700}
+.fr span{display:inline-flex;align-items:center;gap:8px}
 
 /* carta */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.chip{font:700 .92rem 'DM Sans',sans-serif;cursor:pointer;background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:999px;padding:8px 18px;min-height:42px;transition:background .2s,color .2s,transform .15s}
-.chip:hover{background:var(--sky)}.chip:active{transform:scale(.94)}.chip[aria-pressed=true]{background:var(--navy);color:#fff}
-.busca{width:100%;max-width:420px;padding:13px 20px;border-radius:999px;border:2px solid var(--sky);background:#fff;font:1rem 'DM Sans',sans-serif;margin-bottom:16px}
-.busca:focus{outline:none;border-color:var(--blue)}
-.bloque{position:relative;background:#fff;border-radius:var(--rad);padding:26px 26px 18px;margin-bottom:20px;border-top:7px solid var(--blue)}
-.bloque:nth-child(4n+2){border-top-color:var(--y)}.bloque:nth-child(4n+3){border-top-color:var(--o)}.bloque:nth-child(4n){border-top-color:var(--r)}
-.bloque h3{font-size:1.5rem;color:var(--navy);margin-bottom:10px}
-.bloque ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:0 44px}
-.bloque li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #c9d4ee}
-.bloque li em{font-style:normal;font-weight:800;color:var(--o);white-space:nowrap}
-.vacio{display:none;text-align:center;padding:30px 0;color:#667}
-.aviso{font-size:.92rem;color:#667;margin-top:14px}
+.carta{display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:start}
+.side{position:sticky;top:96px}
+.busca{width:100%;padding:13px 20px;border-radius:999px;border:2px solid var(--navy);background:#fff;font:1rem 'DM Sans',sans-serif;margin-bottom:14px}
+.busca:focus{outline:3px solid var(--sky)}
+.tabs{display:flex;flex-direction:column;gap:6px}
+.tab{display:flex;justify-content:space-between;align-items:center;text-align:left;font:700 1rem 'DM Sans',sans-serif;cursor:pointer;background:transparent;color:var(--navy);border:2px solid transparent;border-radius:16px;padding:11px 16px;transition:background .2s,color .2s,transform .15s}
+.tab small{font-weight:700;opacity:.55}.tab:hover{background:var(--sky)}.tab:active{transform:scale(.97)}
+.tab[aria-pressed=true]{background:var(--navy);color:#fff}.tab[aria-pressed=true] small{color:var(--y);opacity:1}
+.panel{background:#fff;border:2px solid var(--navy);border-radius:var(--rad);padding:30px 32px 16px;box-shadow:8px 8px 0 var(--navy)}
+.ptit{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.ptit h3{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--navy)}.ptit span{font:700 1.5rem Caveat,cursive;color:var(--o)}
+.gr{padding:20px 0 6px}
+.gr h4{display:inline-block;font:800 .78rem 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--sky);color:var(--navy);padding:5px 12px;border-radius:999px;margin-bottom:6px}
+.gr ul{display:grid;grid-template-columns:repeat(2,1fr);gap:0 38px}
+.gr li{display:flex;align-items:baseline;gap:8px;padding:9px 0;font-weight:500}
+.gr li::after{content:"";order:2;flex:1;min-width:14px;border-bottom:2px dotted #b8c5e6;transform:translateY(-4px)}
+.gr li em{order:3;font-style:normal;font:800 1rem 'Bricolage Grotesque',sans-serif;color:var(--o)}
+.vacio{display:none;padding:30px 0;color:#667}
+.aviso{font-size:.9rem;color:#667;padding:12px 0 8px}
+.pie-c{margin-top:22px}
 
 /* destacados */
 .dest{background:var(--navy);color:#fff;border-radius:46px;margin:0 12px}
 .dest h2{color:#fff}.dest .script{color:var(--y)}
-.dg{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
 .card{background:#fff;color:var(--ink);border-radius:var(--rad);overflow:hidden}
-.card img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .card div{padding:22px 24px 28px}.card h3{font-size:1.6rem;color:var(--navy);margin-bottom:6px}
 
 /* experiencias */
-.eg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
+.eg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .tile{border-radius:var(--rad);padding:26px 22px;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
 .tile h3{font-size:1.45rem;margin-bottom:6px}.tile p{font-size:.95rem}
 .t1{background:linear-gradient(160deg,var(--r),#a3243f)}.t2{background:linear-gradient(160deg,var(--blue),var(--navy))}.t3{background:linear-gradient(160deg,var(--o),#c24e00)}.t4{background:linear-gradient(160deg,#caa300,#7d6200)}
@@ -121,35 +116,39 @@ footer .wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
 footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
 .cr{font-size:.88rem}.cr a{display:inline-flex;align-items:center;gap:4px;color:var(--y);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 
-/* flotantes */
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--o),var(--r));color:#fff;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28);isolation:isolate;transition:transform .2s}
-.fab:hover{transform:translateY(-2px)}
-.fab::before{content:"";position:absolute;inset:0;border-radius:999px;background:var(--r);z-index:-1;animation:lat 2.6s ease-out infinite}
-@keyframes lat{from{transform:scale(1);opacity:.5}to{transform:scale(1.35,1.6);opacity:0}}
-.up{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:39;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:var(--y);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:opacity .3s,transform .3s}
-.up.v{opacity:1;transform:none;pointer-events:auto}.up:active{transform:scale(.9)}
+/* dock flotante */
+.dock{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s}
+.dock.v{opacity:1;transform:none;pointer-events:auto}
+.pedir{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none;padding:0 20px;height:52px;border-radius:999px;box-shadow:0 8px 20px rgba(15,42,122,.35);transition:transform .2s,background .2s}
+.pedir:hover{background:var(--blue);transform:translateY(-2px)}.pedir svg{color:var(--y)}
+.up{position:relative;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(15,42,122,.3);transition:transform .2s}
+.up:hover{transform:translateY(-2px)}.up:active{transform:scale(.92)}
+.up svg.rg{position:absolute;inset:0;transform:rotate(-90deg)}
+.rg circle{fill:none;stroke-width:4}.rg .bg{stroke:var(--sky)}.rg .fg{stroke:var(--o);stroke-linecap:round;stroke-dasharray:138.2;stroke-dashoffset:calc(138.2 * (1 - var(--p,0)))}
 
 /* efectos */
-.glow{position:relative}
-.glow::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,214,10,.3),transparent 65%)}
-.glow:hover::before,.glow.t::before{opacity:1}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
 .js h2.rv::after{content:"";display:block;width:64px;height:5px;border-radius:5px;background:var(--y);margin-top:12px;transform:scaleX(0);transform-origin:0 50%;transition:transform .8s .35s}.js h2.rv.in::after{transform:none}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.js .hero .estado{animation:up .7s both}.js .hero h1{animation:up .9s .12s both}.js .hero .script{animation:up .9s .28s both}.js .hero .lead{animation:up .9s .42s both}.js .hero .acc{animation:up .9s .56s both}.js .fw{animation:up 1s .3s both}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel.pp .gr{animation:pop .45s both}
+.js .hero .estado{animation:up .7s both}.js .hero h1{animation:up .9s .12s both}.js .hero .mkw{animation:up .9s .28s both}.js .hero .lead{animation:up .9s .42s both}.js .hero .acc{animation:up .9s .56s both}.js .col{animation:up 1s .3s both}
 
 @media(max-width:860px){
  section{padding:56px 0}body{font-size:16px}
  .nav{flex-direction:column;gap:0;height:auto;padding-top:8px}.brand img{width:36px;height:36px}
  nav{width:100%;justify-content:space-between;gap:0;font-size:clamp(.7rem,3.4vw,.86rem)}nav a{padding:11px 4px 12px}
- .hero{padding:34px 0 88px;border-radius:0 0 32px 32px}.hg,.dg{grid-template-columns:1fr;gap:26px}
- .hero p.lead{max-width:none}.hero .acc{flex-direction:column}.fw{max-width:360px;margin:0 auto}.sello{left:-8px;width:100px;height:100px;font-size:.75rem}
- .datos{margin-top:-46px}.datos ul{grid-template-columns:1fr 1fr;gap:10px}
+ .hero{padding:34px 0 56px}.hg,.dg{grid-template-columns:1fr;gap:28px}
+ .hero p.lead{max-width:none}.hero .acc .btn{flex:1 1 150px}.col{max-width:420px;width:100%;margin:0 auto;padding-bottom:116%}.lg{width:76px;height:76px}
+ .fr{justify-content:flex-start}
+ .carta{grid-template-columns:1fr;gap:16px}.side{position:static}
+ .tabs{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+ .tab{white-space:nowrap;border:2px solid var(--navy);gap:8px;padding:9px 16px}
+ .panel{padding:22px 18px 10px;box-shadow:5px 5px 0 var(--navy)}.gr ul{grid-template-columns:1fr}
  .eg{grid-template-columns:1fr 1fr}.dest,.visita{border-radius:32px;margin-inline:8px}
- .bloque{padding:22px 18px 14px}.visita .acc .btn{width:100%}iframe{height:270px}
- footer{padding-bottom:100px}
+ .visita .acc .btn{width:100%}iframe{height:270px}footer{padding-bottom:100px}
 }
-@media(max-width:480px){.eg{grid-template-columns:1fr}}
+@media(max-width:480px){.eg{grid-template-columns:1fr}.pedir span{display:none}.pedir{width:52px;padding:0;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.prog{display:none}}
 </style>
 </head>
@@ -161,42 +160,48 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
  <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#destacados">Destacados</a><a href="#experiencias">Más que café</a><a href="#visitanos">Cómo llegar</a></nav>
 </div></header>
 
-<main id="contenido">
+<main>
 <div class="hero" id="inicio"><div class="wrap hg">
  <div>
   <div class="estado" id="estado"><i></i><span id="est-t">Lunes a viernes de 8 a 20 hs</span></div>
   <h1>Despertamos la ciudad.</h1>
-  <span class="script">Y de paso, a vos también.</span>
+  <div class="mkw" style="margin-top:12px"><span class="mk">Y de paso, a vos también.</span></div>
   <p class="lead">Acá el cambio no se espera. Se prepara, se huele, se toma. Café de especialidad, cocktelería, cookies y chipa.</p>
-  <div class="acc"><a class="btn b-y" href="#carta">Ver la carta</a><a class="btn b-o" href="https://menu.fu.do/brixcafe/qr-menu" target="_blank" rel="noopener">Pedir online</a></div>
+  <div class="acc"><a class="btn b-n" href="#carta">Ver la carta</a><a class="btn b-line" href="https://menu.fu.do/brixcafe/qr-menu" target="_blank" rel="noopener">Pedir online</a></div>
  </div>
- <div class="fw"><img class="pic" src="cookies.jpg" alt="Las cookies Brix: pistacho, red velvet, chocolate, limón jengibre y vainilla" width="1080" height="1350" fetchpriority="high"><div class="sello" aria-hidden="true"><span>No duran<br>ni 5 min</span></div></div>
+ <div class="col">
+  <figure class="fo f1"><img src="cookies.jpg" alt="Las cookies Brix: pistacho, red velvet, chocolate, limón jengibre y vainilla" fetchpriority="high"></figure>
+  <figure class="fo f2"><img src="rueda.jpg" alt="Rueda de lattes Brix" fetchpriority="high"></figure>
+  <img class="lg" src="logo.png" alt="" width="96" height="96">
+ </div>
 </div></div>
 
-<section class="datos"><div class="wrap"><ul>
- <li class="rv"><small>Dónde</small><b>Av. Lope de Vega 3136<br>CABA</b></li>
- <li class="rv"><small>Horario</small><b>Lun a vie 8 a 20<br>Sáb 9 a 20</b></li>
- <li class="rv"><small>Cookies</small><b>5 sabores<br>desde $4.000</b></li>
- <li class="rv"><small>Domingos</small><b>Cerrado</b></li>
-</ul></div></section>
-
-<div class="cinta" aria-hidden="true"><div class="ci"><div class="ct" id="ct"></div></div></div>
+<div class="franja"><div class="wrap fr">
+ <span>📍 Av. Lope de Vega 3136, CABA</span>
+ <span>🕗 Lun a vie 8 a 20 · Sáb 9 a 20</span>
+ <span>🍪 Cookies desde $4.000</span>
+</div></div>
 
 <section id="carta"><div class="wrap">
  <span class="script rv">Para todas las horas</span><h2 class="rv">La carta</h2>
- <p class="sub rv">Buscá lo que se te antoja o recorré por categoría. Los precios son de hoy y pueden cambiar.</p>
- <input class="busca" id="q" type="search" placeholder="Buscar (ej: latte, cookie, caipiroska)" aria-label="Buscar en la carta">
- <div class="chips" id="chips" role="group" aria-label="Filtrar la carta"></div>
- <div id="menu"></div><p class="vacio" id="vacio">No encontramos nada con esa búsqueda. Probá con otra palabra.</p>
- <p class="aviso">Consumo de alcohol solo para mayores de 18 años.</p>
- <div class="acc" style="margin-top:20px"><a class="btn b-n" href="https://menu.fu.do/brixcafe/qr-menu" target="_blank" rel="noopener">Abrir la carta online completa</a></div>
+ <p class="sub rv">Elegí una categoría o buscá lo que se te antoja. Los precios pueden cambiar.</p>
+ <div class="carta">
+  <aside class="side">
+   <input class="busca" id="q" type="search" placeholder="Buscar en la carta" aria-label="Buscar en la carta">
+   <div class="tabs" id="tabs" role="group" aria-label="Categorías"></div>
+  </aside>
+  <div>
+   <div class="panel" id="panel"></div>
+   <div class="acc pie-c"><a class="btn b-n" href="https://menu.fu.do/brixcafe/qr-menu" target="_blank" rel="noopener">Abrir la carta online completa</a></div>
+  </div>
+ </div>
 </div></section>
 
 <section id="destacados" class="dest"><div class="wrap">
  <span class="script rv">Lo que no puede faltar</span><h2 class="rv">Dos clásicos de la casa</h2>
  <div class="dg">
-  <article class="card glow rv"><img src="cookies.jpg" alt="Cookies Brix" loading="lazy"><div><h3>Las cookies Brix</h3><p>Pistacho, red velvet, chocolate, limón jengibre y vainilla. No duran ni 5 minutos, y honestamente, te entendemos.</p></div></article>
-  <article class="card glow rv"><img src="rueda.jpg" alt="Rueda de lattes Brix" loading="lazy"><div><h3>La rueda de lattes</h3><p>Matcha, caramel, dulce de leche, velvet, mundial, dorado, split y choco latte. Cada sabor, una experiencia. ¿Cuál es tu favorito hoy?</p></div></article>
+  <article class="card rv"><img src="cookies.jpg" alt="Cookies Brix" loading="lazy"><div><h3>Las cookies Brix</h3><p>Pistacho, red velvet, chocolate, limón jengibre y vainilla. No duran ni 5 minutos, y honestamente, te entendemos.</p></div></article>
+  <article class="card rv"><img src="rueda.jpg" alt="Rueda de lattes Brix" loading="lazy"><div><h3>La rueda de lattes</h3><p>Matcha, caramel, dulce de leche, velvet, mundial, dorado, split y choco latte. Cada sabor, una experiencia. ¿Cuál es tu favorito hoy?</p></div></article>
  </div>
 </div></section>
 
@@ -204,10 +209,10 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
  <span class="script rv">Más que una taza</span><h2 class="rv">Para aprender, brindar y llevar</h2>
  <p class="sub rv">Seguinos en Instagram para ver talleres y novedades.</p>
  <div class="eg">
-  <div class="tile t1 glow rv"><h3>Cocktelería</h3><p>Caipiriñas, caipiroskas, daiquiris, vermut de la casa y clásicos.</p></div>
-  <div class="tile t2 glow rv"><h3>Talleres</h3><p>Sabores del café y más, con fechas nuevas todo el tiempo.</p></div>
-  <div class="tile t3 glow rv"><h3>Llevate algo</h3><p>Cookies, chipa y alfajorcitos, y boxes para regalar o compartir.</p></div>
-  <div class="tile t4 glow rv"><h3>Filtrados en barra</h3><p>Café filtrado para 2 personas, con reserva de horario.</p></div>
+  <div class="tile t1 rv"><h3>Cocktelería</h3><p>Caipiriñas, caipiroskas, daiquiris, vermut de la casa y clásicos.</p></div>
+  <div class="tile t2 rv"><h3>Talleres</h3><p>Sabores del café y más, con fechas nuevas todo el tiempo.</p></div>
+  <div class="tile t3 rv"><h3>Llevate algo</h3><p>Cookies, chipa y alfajorcitos, y boxes para regalar o compartir.</p></div>
+  <div class="tile t4 rv"><h3>Filtrados en barra</h3><p>Café filtrado para 2 personas, con reserva de horario.</p></div>
  </div>
 </div></section>
 
@@ -236,49 +241,48 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
  <span class="cr">Maqueta creada por <a href="https://wa.me/5491135679728?text=Hola%20Diego!%20Vi%20la%20maqueta%20de%20Brix" target="_blank" rel="noopener">Diego Zarrelli<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></span>
 </div></footer>
 
-<button class="up" id="up" type="button" aria-label="Volver arriba"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<a class="fab" href="https://www.instagram.com/brixcafeteria/" target="_blank" rel="noopener" aria-label="Escribinos por Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Escribinos</a>
+<div class="dock" id="dock">
+ <a class="pedir" href="https://menu.fu.do/brixcafe/qr-menu" target="_blank" rel="noopener" aria-label="Pedir online"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Pedir online</span></a>
+ <button class="up" id="up" type="button" aria-label="Volver arriba"><svg class="rg" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle class="bg" cx="26" cy="26" r="22"/><circle class="fg" cx="26" cy="26" r="22"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</div>
 
 <script>
 (function(){
  var g=function(p,a){return a.map(function(n){return[n,p]})};
  var M=[
- ['Café caliente',[['Espresso doble',5000],['Americano',5000],['Maggic',5500],['Capuchino',5500],['Flat white',5500],['Moka',6700],['Latte',6700],['Latte caramel',7000],['Latte dulce de leche',7000],['Latte velvet',7000],['Latte pistacho',7000],['Latte mundial',7000],['Latte dorado',7000],['Latte chocolate',7400],['Latte split',7400],['Chocolatada 8 oz',4000],['Chocolatada 12 oz',5500],['Matcha latte',5000],['Matcha velvet',5300],['Matcha dorado',5300],['Matcha coffee',7000],['Infusión de hibisco 8 oz',4000],['Infusión de hibisco 12 oz',4500],['Filtrado para 2 personas (con reserva)',12000]]],
- ['Café frío',[['Americano frío',5500],['Aerocano',5500],['Flat white frío',6000],['Capuchino frío',6000],['Brown sugar flat',6300],['Moka frío',7000],['Latte frío',7000],['Latte caramel frío',7400],['Latte dulce de leche frío',7400],['Latte velvet frío',7400],['Latte pistacho frío',7400],['Latte frutilla frío',7400],['Latte mundial frío',7400],['Latte dorado frío',7400],['Latte chocolate frío',7600],['Latte split frío',7600],['Chocolatada fría chica',4500],['Chocolatada fría grande',5800],['Matcha latte frío',5500],['Matcha velvet frío',5800],['Matcha strawberry frío',6500],['Matcha coffee frío',8000],['Iced filtered coffee para dos',12000]]],
- ['Limonadas y sodas',g(4000,['Limonada de frutos rojos','Limonada limón jengibre','Limonada de maracuyá','Limonada de mango','Limonada de ananá','Soda italiana limón jengibre','Soda italiana de frutilla','Soda italiana de ananá','Soda italiana de maracuyá','Soda italiana de mango'])],
- ['Licuados',[['Frozen de frutilla',6500],['Frozen de ananá',6500],['Frozen de mango',6500],['Frozen de maracuyá',6500],['Licuado de banana',6500],['Licuado de frutilla',6500],['Licuado de chocolate',6500],['Banana frutilla',7000],['Mango maracuyá',7000],['Banana split',7500],['Coffee banana split',9000]]],
- ['Cocktelería',[['Chupito de la casa',3500],['Vermut Brix',7000],['Spicy ananá',9000]].concat(g(9000,['Caipiriña clásica','Caipiriña de frutilla','Caipiriña de frutos rojos','Caipiriña de maracuyá','Caipi Brix','Caipiroska clásica','Caipiroska de frutilla','Caipiroska de frutos rojos','Caipiroska de maracuyá']),g(10000,['Iced vodka frutilla','Iced vodka ananá','Iced vodka maracuyá','Daiquiri de frutilla','Daiquiri de mango','Daiquiri de ananá','Daiquiri de maracuyá']),g(12000,['Elixir','Espresso Baileys','Boulevardier','Negroni']))],
- ['Repostería',g(4000,['Cookie de vainilla con chips','Cookie de chocolate con chips','Cookie chocolate Oreo','Cookie red velvet','Cookie de pistacho']).concat([['Alfajorcito de maicena',1000],['Alfajorcitos x 6',5700],['Alfajorcitos x 9',8700],['Alfajor de maicena',2200],['Budín de banana con chips',3900],['Budín de limón',3900],['Waffle dulce con banana',5000],['Box de cookies x 6',25000],['Box de cookies x 8',36000],['Box de cookies x 10',40000]])],
- ['Panadería',[['Chipa x 3',3300],['Chipa x cuarto',6800],['Chipa x docena',10000],['Chipa rellena jamón y queso x 3',3300],['Chipa rellena x cuarto',7000],['Chipa rellena x docena',13400],['Pan de chipa x media docena',12000],['Pan de chipa x docena',23000],['Tostado de chipa jamón y queso',8000],['Tostado de chipa tomate y queso',8000],['Tostado de chipa jamón, queso, tomate y rúcula',9000],['Bagel jamón, queso y rúcula',8500],['Bagel queso, tomate y rúcula',8500],['Waffle jamón, queso y cheddar',6000],['Waffle tomate, queso y cheddar',5500]]],
- ['Combos',[['Matcha latte + 2 chipas',6000],['Matcha latte + 2 alfajorcitos',6000],['Matcha latte + 2 mini cookies',8000],['Chocolatada + 2 chipas',6000],['Chocolatada + 2 alfajorcitos',6000],['Chocolatada + 2 mini cookies',6000],['Americano + 2 chipas',6500],['Americano + 2 alfajorcitos',6500],['Americano + 2 mini cookies',6500],['Capuchino + 2 chipas',7500],['Capuchino + 2 alfajorcitos',7500],['Capuchino + 2 mini cookies',7500],['Limonada + waffle salado',8500],['Limonada + waffle dulce',8500]]]
+ ['Café caliente',[['Espresso y americano',[['Espresso doble',5000],['Americano',5000]]],['Espresso + leche',[['Maggic',5500],['Capuchino',5500],['Flat white',5500],['Moka',6700],['Latte',6700],['Latte caramel',7000],['Latte dulce de leche',7000],['Latte velvet',7000],['Latte pistacho',7000],['Latte mundial',7000],['Latte dorado',7000],['Latte chocolate',7400],['Latte split',7400]]],['Chocolatada',[['Chocolatada 8 oz',4000],['Chocolatada 12 oz',5500]]],['Matcha e infusiones',[['Matcha latte',5000],['Matcha velvet',5300],['Matcha dorado',5300],['Matcha coffee',7000],['Hibisco 8 oz',4000],['Hibisco 12 oz',4500]]],['Filtrados',[['Filtrado para 2 personas (con reserva)',12000]]]]],
+ ['Café frío',[['Con agua y hielo',[['Americano frío',5500],['Aerocano',5500]]],['Con leche y hielo',[['Flat white frío',6000],['Capuchino frío',6000],['Brown sugar flat',6300],['Moka frío',7000],['Latte frío',7000],['Latte caramel frío',7400],['Latte dulce de leche frío',7400],['Latte velvet frío',7400],['Latte pistacho frío',7400],['Latte frutilla frío',7400],['Latte mundial frío',7400],['Latte dorado frío',7400],['Latte chocolate frío',7600],['Latte split frío',7600]]],['Chocolatada fría',[['Chica (300 ml)',4500],['Grande (400 ml)',5800]]],['Matcha frío',[['Matcha latte frío',5500],['Matcha velvet frío',5800],['Matcha strawberry frío',6500],['Matcha coffee frío',8000]]],['Iced filtered coffee',[['Para dos personas',12000]]]]],
+ ['Limonadas y sodas',[['Limonadas',g(4000,['Frutos rojos','Limón jengibre','Maracuyá','Mango','Ananá'])],['Sodas italianas',g(4000,['Limón jengibre','Frutilla','Ananá','Maracuyá','Mango'])]]],
+ ['Licuados',[['Frozen',[['Frutilla',6500],['Ananá',6500],['Mango',6500],['Maracuyá',6500]]],['Licuados',[['Banana',6500],['Frutilla',6500],['Chocolate',6500],['Banana frutilla',7000],['Mango maracuyá',7000],['Banana split',7500],['Coffee banana split',9000]]]]],
+ ['Cocktelería',[['Para arrancar',[['Chupito de la casa',3500],['Vermut Brix',7000],['Spicy ananá',9000]]],['Caipiriñas y caipiroskas',g(9000,['Caipiriña clásica','Caipiriña de frutilla','Caipiriña de frutos rojos','Caipiriña de maracuyá','Caipi Brix','Caipiroska clásica','Caipiroska de frutilla','Caipiroska de frutos rojos','Caipiroska de maracuyá'])],['Iced vodka y daiquiris',g(10000,['Iced vodka frutilla','Iced vodka ananá','Iced vodka maracuyá','Daiquiri de frutilla','Daiquiri de mango','Daiquiri de ananá','Daiquiri de maracuyá'])],['De autor y clásicos',g(12000,['Elixir','Espresso Baileys','Boulevardier','Negroni'])]]],
+ ['Repostería',[['Cookies',g(4000,['Vainilla con chips','Chocolate con chips','Chocolate Oreo','Red velvet','Pistacho'])],['Alfajores y budines',[['Alfajorcito de maicena',1000],['Alfajorcitos x 6',5700],['Alfajorcitos x 9',8700],['Alfajor de maicena',2200],['Budín de banana con chips',3900],['Budín de limón',3900]]],['Waffle y boxes',[['Waffle dulce con banana',5000],['Box de cookies x 6',25000],['Box de cookies x 8',36000],['Box de cookies x 10',40000]]]]],
+ ['Panadería',[['Chipa',[['Chipa x 3',3300],['Chipa x cuarto',6800],['Chipa x docena',10000],['Rellena jamón y queso x 3',3300],['Rellena x cuarto',7000],['Rellena x docena',13400],['Pan de chipa x media docena',12000],['Pan de chipa x docena',23000]]],['Tostados y bagels',[['Tostado chipa jamón y queso',8000],['Tostado chipa tomate y queso',8000],['Tostado chipa jamón, queso, tomate y rúcula',9000],['Bagel jamón, queso y rúcula',8500],['Bagel queso, tomate y rúcula',8500]]],['Waffles salados',[['Jamón, queso y cheddar',6000],['Tomate, queso y cheddar',5500]]]]],
+ ['Combos',[['Combos de café',[['Matcha latte + 2 chipas',6000],['Matcha latte + 2 alfajorcitos',6000],['Matcha latte + 2 mini cookies',8000],['Chocolatada + 2 chipas',6000],['Chocolatada + 2 alfajorcitos',6000],['Chocolatada + 2 mini cookies',6000],['Americano + 2 chipas',6500],['Americano + 2 alfajorcitos',6500],['Americano + 2 mini cookies',6500],['Capuchino + 2 chipas',7500],['Capuchino + 2 alfajorcitos',7500],['Capuchino + 2 mini cookies',7500]]],['Combos con limonada',[['Limonada + waffle salado',8500],['Limonada + waffle dulce',8500]]]]]
  ];
- var $=function(s){return document.querySelector(s)},f=function(n){return'$'+n.toLocaleString('es-AR')},cat='Todo',reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- var chips=$('#chips');
- ['Todo'].concat(M.map(function(m){return m[0]})).forEach(function(n){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n;b.setAttribute('aria-pressed',n==='Todo');b.onclick=function(){cat=n;[].forEach.call(chips.children,function(x){x.setAttribute('aria-pressed',x===b)});render()};chips.appendChild(b)});
- function render(){
-  var q=$('#q').value.trim().toLowerCase(),h='',any=false;
+ var $=function(s){return document.querySelector(s)},f=function(n){return'$'+n.toLocaleString('es-AR')},cat=M[0][0],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var count=function(m){return m[1].reduce(function(a,x){return a+x[1].length},0)};
+ var tabs=$('#tabs');
+ M.forEach(function(m){var b=document.createElement('button');b.type='button';b.className='tab';b.innerHTML=m[0]+'<small>'+count(m)+'</small>';b.setAttribute('aria-pressed',m[0]===cat);b.onclick=function(){cat=m[0];$('#q').value='';render(true);if(innerWidth<=860){b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}};b.dataset.c=m[0];tabs.appendChild(b)});
+ function render(anim){
+  var q=$('#q').value.trim().toLowerCase(),h='',any=false,title=q?'Resultados':cat,n=0;
+  [].forEach.call(tabs.children,function(t){t.setAttribute('aria-pressed',!q&&t.dataset.c===cat)});
   M.forEach(function(m){
-   if(cat!=='Todo'&&cat!==m[0])return;
-   var it=m[1].filter(function(x){return!q||(x[0]+' '+m[0]).toLowerCase().indexOf(q)>-1});
-   if(!it.length)return;any=true;
-   h+='<div class="bloque glow"><h3>'+m[0]+'</h3><ul>'+it.map(function(x){return'<li><span>'+x[0]+'</span><em>'+f(x[1])+'</em></li>'}).join('')+'</ul></div>';
+   if(!q&&m[0]!==cat)return;
+   m[1].forEach(function(gp){
+    var it=gp[1].filter(function(x){return!q||(x[0]+' '+gp[0]+' '+m[0]).toLowerCase().indexOf(q)>-1});
+    if(!it.length)return;any=true;n+=it.length;
+    h+='<div class="gr"><h4>'+(q?m[0]+' · ':'')+gp[0]+'</h4><ul>'+it.map(function(x){return'<li><span>'+x[0]+'</span><em>'+f(x[1])+'</em></li>'}).join('')+'</ul></div>';
+   });
   });
-  $('#menu').innerHTML=h;$('#vacio').style.display=any?'none':'block';glow();
+  $('#panel').innerHTML='<div class="ptit"><h3>'+title+'</h3><span>'+(any?n+' opciones':'')+'</span></div>'+(any?h:'<p class="vacio" style="display:block">No encontramos nada con esa búsqueda. Probá con otra palabra.</p>')+(/Cocktel/.test(title)||q?'<p class="aviso">Consumo de alcohol solo para mayores de 18 años.</p>':'');
+  if(anim&&!reduce){var p=$('#panel');p.classList.remove('pp');void p.offsetWidth;p.classList.add('pp')}
  }
- $('#q').addEventListener('input',render);
- function glow(){document.querySelectorAll('.glow:not([data-g])').forEach(function(c){c.setAttribute('data-g','1');
-  function mv(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}
-  c.addEventListener('pointermove',mv,{passive:true});c.addEventListener('pointerdown',function(e){mv(e);c.classList.add('t')},{passive:true});
-  ['pointerup','pointercancel','pointerleave'].forEach(function(n){c.addEventListener(n,function(){c.classList.remove('t')},{passive:true})})})}
- // cinta
- var w=['Café de especialidad','Cookies','Cocktelería','Chipa','Latte\'s de colores','Talleres'],s='';
- for(var i=0;i<4;i++)w.forEach(function(x){s+='<span>'+x+'</span><i>✦</i>'});
- $('#ct').innerHTML=s;
- // progreso, header, parallax, subir
- var bar=$('.prog'),hd=$('header.top'),pic=$('.pic'),up=$('#up'),root=document.documentElement,tk=false;
- function sc(){var y=pageYOffset,h=root.scrollHeight-innerHeight;bar.style.setProperty('--p',h>0?Math.min(1,y/h).toFixed(4):0);hd.classList.toggle('sc',y>10);up.classList.toggle('v',y>500);if(pic&&!reduce&&y<900)pic.style.setProperty('--py',(y*-.06).toFixed(1)+'px');tk=false}
+ $('#q').addEventListener('input',function(){render(false)});
+ // progreso, header, parallax, dock
+ var bar=$('.prog'),hd=$('header.top'),f1=$('.f1'),dock=$('#dock'),root=document.documentElement,tk=false;
+ function sc(){var y=pageYOffset,h=root.scrollHeight-innerHeight,p=h>0?Math.min(1,y/h).toFixed(4):0;root.style.setProperty('--p',p);bar.style.setProperty('--p',p);hd.classList.toggle('sc',y>10);dock.classList.toggle('v',y>500);if(f1&&!reduce&&y<900)root.style.setProperty('--py',(y*-.05).toFixed(1)+'px');tk=false}
  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(sc)}},{passive:true});sc();
- up.onclick=function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
+ $('#up').onclick=function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
  // estado abierto/cerrado
  var D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
  function dur(n){var h=Math.floor(n/60),m=n%60;return h?h+' h'+(m?' '+m+' min':''):m+' min'}
@@ -301,7 +305,7 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
   var so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){Object.keys(L).forEach(function(k){L[k].classList.remove('act')});if(L[x.target.id])L[x.target.id].classList.add('act')}})},{rootMargin:'-40% 0px -55% 0px'});
   Object.keys(L).forEach(function(k){var s=document.getElementById(k);if(s)so.observe(s)});
  }else rv.forEach(function(el){el.classList.add('in')});
- render();glow();
+ render(false);
 })();
 </script>
 </body>
