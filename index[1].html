@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brix – Cafetería de Especialidad | Av. Lope de Vega 3136, CABA</title>
+<meta name="description" content="Brix, cafetería de especialidad en Av. Lope de Vega 3136, CABA. Café, cocktelería, cookies, chipa y más. Despertamos la ciudad.">
+<meta name="theme-color" content="#0F2A7A">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2A7A;--blue:#2F6BE0;--sky:#DCE8FF;--yellow:#FFD60A;--orange:#FF7A1A;--red:#EF3E36;--ink:#1D1D22;--cream:#FFF8EC;--white:#fff;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;letter-spacing:-.02em}
+.wrap{width:min(1120px,92%);margin:0 auto}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px}
+
+/* barra de progreso */
+#progress{position:fixed;top:0;left:0;height:5px;width:0;z-index:200;background:linear-gradient(90deg,var(--blue),var(--yellow),var(--orange),var(--red))}
+
+/* nav */
+header{position:sticky;top:0;z-index:100;background:rgba(255,248,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(15,42,122,.1)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.15rem;color:var(--navy)}
+.brand img{width:42px;height:42px;border-radius:12px}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:500}
+nav a:hover{color:var(--orange)}
+.btn{display:inline-block;padding:13px 24px;border-radius:99px;font-weight:700;border:2px solid transparent;transition:transform .2s,background .2s;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-y{background:var(--yellow);color:var(--ink)}
+.btn-n{background:var(--navy);color:#fff}
+.btn-o{border-color:#fff;color:#fff}
+.burger{display:none;background:none;border:0;font-size:1.8rem;color:var(--navy);cursor:pointer}
+
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(135deg,#2F6BE0 0%,#0F2A7A 38%,#8A3A6A 68%,#EF3E36 100%)}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;background:radial-gradient(circle,rgba(255,214,10,.55),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:90px 0 110px;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:800}
+.hero h1 span{display:block;color:var(--yellow)}
+.hero p{max-width:480px;margin:22px 0 30px;font-size:1.15rem;opacity:.95}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.logo-big{width:min(100%,380px);justify-self:center;border-radius:42px;transform:rotate(4deg);box-shadow:0 30px 70px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(1deg) translateY(-12px)}}
+.info-strip{background:var(--yellow);color:var(--ink);font-weight:700}
+.info-strip .wrap{display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap;padding:14px 0;font-size:.95rem}
+
+/* secciones */
+section{padding:90px 0}
+.title{font-size:clamp(2rem,4.5vw,3.3rem);color:var(--navy);font-weight:800}
+.lead{max-width:560px;margin-top:14px;color:#454555}
+
+/* manifiesto */
+.manifest{background:var(--cream)}
+.manifest .grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.manifest p.big{font-family:'Bricolage Grotesque';font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;line-height:1.25;color:var(--navy)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pills span{background:var(--sky);color:var(--navy);padding:9px 18px;border-radius:99px;font-weight:700;font-size:.92rem}
+
+/* carta */
+.menu{background:var(--white)}
+.tools{position:sticky;top:68px;z-index:50;background:rgba(255,255,255,.96);padding:14px 0;margin:26px 0 10px;border-bottom:1px solid #eee}
+.search{width:100%;padding:14px 20px;border-radius:99px;border:2px solid var(--sky);font-size:1rem;font-family:inherit;background:var(--cream)}
+.search:focus{outline:none;border-color:var(--blue)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;padding:9px 18px;border-radius:99px;border:2px solid var(--sky);background:#fff;font-weight:700;color:var(--navy);cursor:pointer;font-family:inherit;font-size:.92rem}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.group{margin-top:34px}
+.group h3{font-size:1.5rem;color:var(--blue);margin-bottom:12px}
+.group h3 small{font-family:'DM Sans';font-size:.9rem;color:#777;font-weight:500;margin-left:8px;letter-spacing:0}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:0 50px}
+.item{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed #cfd8ee}
+.item b{font-weight:500}
+.item em{font-style:normal;font-weight:800;color:var(--orange);white-space:nowrap}
+.empty{padding:40px 0;color:#777;text-align:center;display:none}
+.note{margin-top:30px;font-size:.9rem;color:#777}
+
+/* destacados */
+.feat{background:var(--navy);color:#fff}
+.feat .title{color:var(--yellow)}
+.feat .grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:44px}
+.card{background:linear-gradient(160deg,#173a9c,#0b1f5e);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.card div{padding:24px 26px 30px}
+.card h3{font-size:1.6rem;margin-bottom:8px}
+.card p{opacity:.9}
+
+/* experiencias */
+.exp .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.tile{border-radius:var(--r);padding:28px 22px;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;transition:transform .25s}
+.tile:hover{transform:translateY(-6px)}
+.tile h3{font-size:1.4rem;margin-bottom:6px}
+.tile p{font-size:.93rem;opacity:.95}
+.t1{background:linear-gradient(160deg,var(--red),#a3243f)}
+.t2{background:linear-gradient(160deg,var(--blue),var(--navy))}
+.t3{background:linear-gradient(160deg,var(--orange),#c24e00)}
+.t4{background:linear-gradient(160deg,#caa300,#7d6200)}
+
+/* visitanos */
+.visit{background:var(--sky)}
+.visit .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;margin-top:40px;align-items:stretch}
+.box{background:#fff;border-radius:var(--r);padding:32px}
+.box h3{font-size:1.2rem;color:var(--blue);margin:18px 0 6px}
+.box h3:first-child{margin-top:0}
+.box ul{list-style:none}
+.box li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #cfd8ee}
+.map{border-radius:var(--r);overflow:hidden;min-height:380px;background:#fff}
+.map iframe{width:100%;height:100%;min-height:380px;border:0}
+
+/* pie */
+footer{background:var(--ink);color:#d7d7e0;padding:60px 0 30px}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;font-family:'Bricolage Grotesque';margin-bottom:12px;font-size:1.1rem}
+footer a:hover{color:var(--yellow)}
+footer li{list-style:none;margin:6px 0}
+footer .logo{display:flex;align-items:center;gap:12px;color:#fff;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.3rem;margin-bottom:12px}
+footer .logo img{width:48px;border-radius:12px}
+.copy{margin-top:44px;padding-top:22px;border-top:1px solid #3a3a46;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.9rem}
+.copy b{color:var(--yellow)}
+
+/* flotantes */
+#up{position:fixed;right:20px;bottom:90px;width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:1.3rem;cursor:pointer;z-index:90;opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+#up.show{opacity:1;pointer-events:auto;transform:none}
+.fab{position:fixed;right:20px;bottom:20px;z-index:95}
+.fab>button{width:58px;height:58px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--orange),var(--red));color:#fff;font-size:1.5rem;cursor:pointer;box-shadow:0 10px 26px rgba(239,62,54,.45)}
+.fab-menu{position:absolute;right:0;bottom:70px;background:#fff;border-radius:18px;padding:8px;min-width:210px;box-shadow:0 18px 40px rgba(0,0,0,.2);display:none}
+.fab-menu.open{display:block}
+.fab-menu a{display:block;padding:11px 14px;border-radius:12px;font-weight:700;color:var(--navy)}
+.fab-menu a:hover{background:var(--sky)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+ nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);flex-direction:column;padding:20px 6%;gap:16px;border-bottom:1px solid #ddd}
+ nav ul.open{display:flex}
+ .burger{display:block}
+ .nav .btn{display:none}
+ .hero .wrap,.manifest .grid,.feat .grid,.visit .grid,footer .cols{grid-template-columns:1fr}
+ .hero .wrap{padding:60px 0 80px}
+ .logo-big{width:220px;order:-1;justify-self:start}
+ .exp .grid{grid-template-columns:1fr 1fr}
+ .items{grid-template-columns:1fr}
+ section{padding:64px 0}
+}
+@media(max-width:480px){.exp .grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header>
+ <div class="wrap nav">
+  <a href="#inicio" class="brand"><img src="logo.png" alt="Logo Brix">Brix</a>
+  <button class="burger" id="burger" aria-label="Abrir menú">☰</button>
+  <nav><ul id="links">
+   <li><a href="#nosotros">Nosotros</a></li>
+   <li><a href="#carta">Carta</a></li>
+   <li><a href="#destacados">Destacados</a></li>
+   <li><a href="#experiencias">Experiencias</a></li>
+   <li><a href="#visitanos">Visitanos</a></li>
+  </ul></nav>
+  <a class="btn btn-n" href="https://menu.fu.do/brixcafe/qr-menu" target="_blank" rel="noopener">Pedir ahora</a>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="inicio" style="padding:0">
+ <div class="wrap">
+  <div>
+   <h1>Despertamos la ciudad.<span>Y de paso, a vos también.</span></h1>
+   <p>Café de especialidad, cocktelería, cookies y chipa recién hechos. Acá el cambio no se espera: se prepara, se huele, se toma.</p>
+   <div class="cta">
+    <a class="btn btn-y" href="#carta">Ver la carta</a>
+    <a class="btn btn-o" href="#visitanos">Cómo llegar</a>
+   </div>
+  </div>
+  <img class="logo-big" src="logo.png" alt="Brix, café de especialidad">
+ </div>
+</section>
+<div class="info-strip"><div class="wrap">
+ <span>📍 Av. Lope de Vega 3136, CABA</span>
+ <span>🕗 Lun a vie 8 a 20 hs · Sáb 9 a 20 hs</span>
+ <span>Domingos cerrado</span>
+</div></div>
+
+<section class="manifest" id="nosotros">
+ <div class="wrap grid">
+  <div class="reveal">
+   <h2 class="title">No es solamente café.</h2>
+   <p class="lead">Es todo lo que hay detrás: el grano, la extracción, el vaso, la mesa y quien te atiende.</p>
+  </div>
+  <div class="reveal">
+   <p class="big">Un lugar donde el café se toma en serio y el resto se disfruta: lattes de colores, limonadas, cocktelería y una pastelería que se agota rápido.</p>
+   <div class="pills"><span>Café de especialidad</span><span>Filtrados en barra</span><span>Cocktelería</span><span>Cookies artesanales</span><span>Chipa sin aditivos</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="menu" id="carta">
+ <div class="wrap">
+  <h2 class="title">La carta</h2>
+  <p class="lead">Todo lo que sale de la barra y de la cocina. Buscá lo que se te antoja o recorré por categoría.</p>
+  <div class="tools">
+   <input class="search" id="q" type="search" placeholder="Buscar en la carta (ej: latte, cookie, caipiroska)" aria-label="Buscar en la carta">
+   <div class="tabs" id="tabs" role="tablist"></div>
+  </div>
+  <div id="menu"></div>
+  <p class="empty" id="empty">No encontramos nada con esa búsqueda. Probá con otra palabra.</p>
+  <p class="note">Los precios y la disponibilidad pueden cambiar. Consumo de alcohol solo para mayores de 18 años.</p>
+  <p style="margin-top:22px"><a class="btn btn-n" href="https://menu.fu.do/brixcafe/qr-menu" target="_blank" rel="noopener">Abrir la carta online completa</a></p>
+ </div>
+</section>
+
+<section class="feat" id="destacados">
+ <div class="wrap">
+  <h2 class="title reveal">Lo que no puede faltar</h2>
+  <div class="grid">
+   <article class="card reveal">
+    <img src="cookies.jpg" alt="Cookies Brix de pistacho, red velvet, chocolate, limón jengibre y vainilla" loading="lazy">
+    <div><h3>Las cookies Brix</h3><p>Pistacho, red velvet, chocolate, limón jengibre y vainilla. No duran ni 5 minutos, y honestamente, te entendemos.</p></div>
+   </article>
+   <article class="card reveal">
+    <img src="rueda.jpg" alt="Rueda de lattes Brix" loading="lazy">
+    <div><h3>La rueda de lattes</h3><p>Matcha, caramel, dulce de leche, velvet, mundial, dorado, split y choco latte. Cada sabor, una experiencia: ¿cuál es tu favorito hoy?</p></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="exp" id="experiencias">
+ <div class="wrap">
+  <h2 class="title reveal">Más que una taza</h2>
+  <p class="lead reveal">Brix también es para aprender, brindar y llevarte algo rico a casa.</p>
+  <div class="grid">
+   <div class="tile t1 reveal"><h3>Cocktelería</h3><p>Caipiriñas, caipiroskas, daiquiris, vermut de la casa y clásicos.</p></div>
+   <div class="tile t2 reveal"><h3>Talleres</h3><p>Sabores del café y más. Seguinos en Instagram para ver las próximas fechas.</p></div>
+   <div class="tile t3 reveal"><h3>Llevate algo</h3><p>Cookies, chipa, alfajorcitos y boxes para regalar o compartir.</p></div>
+   <div class="tile t4 reveal"><h3>Filtrados en barra</h3><p>Café filtrado para 2 personas, con reserva de horario.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="visit" id="visitanos">
+ <div class="wrap">
+  <h2 class="title">Visitanos</h2>
+  <div class="grid">
+   <div class="box">
+    <h3>Dónde estamos</h3>
+    <p>Av. Lope de Vega 3136, C1419CHN, Ciudad Autónoma de Buenos Aires</p>
+    <h3>Horarios</h3>
+    <ul><li><span>Lunes a viernes</span><b>8 a 20 hs</b></li><li><span>Sábados</span><b>9 a 20 hs</b></li><li><span>Domingos</span><b>Cerrado</b></li></ul>
+    <h3>Contacto</h3>
+    <p><a href="mailto:brixcafeteria@gmail.com"><b>brixcafeteria@gmail.com</b></a></p>
+    <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+     <a class="btn btn-n" href="https://www.instagram.com/brixcafeteria/" target="_blank" rel="noopener">Instagram</a>
+     <a class="btn btn-y" href="https://www.google.com/maps/search/?api=1&query=Av.+Lope+de+Vega+3136+CABA" target="_blank" rel="noopener">Abrir en Maps</a>
+    </p>
+   </div>
+   <div class="map"><iframe title="Mapa de Brix" loading="lazy" src="https://maps.google.com/maps?q=Av.+Lope+de+Vega+3136,+CABA&output=embed"></iframe></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="cols">
+   <div>
+    <div class="logo"><img src="logo.png" alt="">Brix</div>
+    <p>Cafetería de especialidad. Despertamos la ciudad. Y de paso, a vos también.</p>
+   </div>
+   <div>
+    <h4>Navegá</h4>
+    <ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#carta">Carta</a></li><li><a href="#destacados">Destacados</a></li><li><a href="#experiencias">Experiencias</a></li><li><a href="#visitanos">Visitanos</a></li></ul>
+   </div>
+   <div>
+    <h4>Contacto</h4>
+    <ul><li>Av. Lope de Vega 3136, CABA</li><li><a href="mailto:brixcafeteria@gmail.com">brixcafeteria@gmail.com</a></li><li><a href="https://www.instagram.com/brixcafeteria/" target="_blank" rel="noopener">@brixcafeteria</a></li><li><a href="https://menu.fu.do/brixcafe/qr-menu" target="_blank" rel="noopener">Carta online</a></li></ul>
+   </div>
+  </div>
+  <div class="copy"><span>© 2026 Brix Cafetería de Especialidad</span><span>Maqueta creada por <b>Diego Zarrelli</b></span></div>
+ </div>
+</footer>
+
+<button id="up" aria-label="Volver arriba">↑</button>
+<div class="fab">
+ <div class="fab-menu" id="fabm">
+  <a href="https://www.instagram.com/brixcafeteria/" target="_blank" rel="noopener">Escribinos por Instagram</a>
+  <a href="mailto:brixcafeteria@gmail.com">Mandar un mail</a>
+  <a href="https://menu.fu.do/brixcafe/qr-menu" target="_blank" rel="noopener">Pedir online</a>
+ </div>
+ <button id="fab" aria-label="Contacto" aria-expanded="false">💬</button>
+</div>
+
+<script>
+const g=(p,names)=>names.map(n=>[n,p]);
+const MENU=[
+ {c:'Café caliente',groups:[
+  {t:'Espresso',i:[['Espresso doble',5000],['Americano',5000]]},
+  {t:'Espresso + leche',i:[['Maggic',5500],['Capuchino',5500],['Flat white',5500],['Moka',6700],['Latte',6700],['Latte caramel',7000],['Latte dulce de leche',7000],['Latte velvet',7000],['Latte pistacho',7000],['Latte mundial',7000],['Latte dorado',7000],['Latte chocolate',7400],['Latte split',7400]]},
+  {t:'Chocolatada',i:[['Chocolatada 8 oz',4000],['Chocolatada 12 oz',5500]]},
+  {t:'Matcha e infusiones',i:[['Matcha latte',5000],['Matcha velvet',5300],['Matcha dorado',5300],['Matcha coffee',7000],['Infusión de hibisco 8 oz',4000],['Infusión de hibisco 12 oz',4500]]},
+  {t:'Filtrados',i:[['Métodos de filtrado para 2 personas (con reserva)',12000]]}
+ ]},
+ {c:'Café frío',groups:[
+  {t:'Espresso + agua + hielo',i:[['Americano frío',5500],['Aerocano',5500]]},
+  {t:'Espresso + leche + hielo',i:[['Flat white frío',6000],['Capuchino frío',6000],['Brown sugar flat',6300],['Moka frío',7000],['Latte frío',7000],['Latte caramel frío',7400],['Latte dulce de leche frío',7400],['Latte velvet frío',7400],['Latte pistacho frío',7400],['Latte frutilla frío',7400],['Latte mundial frío',7400],['Latte dorado frío',7400],['Latte chocolate frío',7600],['Latte split frío',7600]]},
+  {t:'Chocolatada fría',i:[['Chocolatada fría chica (300 ml)',4500],['Chocolatada fría grande (400 ml)',5800]]},
+  {t:'Matcha frío',i:[['Matcha latte frío',5500],['Matcha velvet frío',5800],['Matcha strawberry frío',6500],['Matcha coffee frío',8000]]},
+  {t:'Iced filtered coffee',i:[['Iced filtered coffee para dos personas',12000]]}
+ ]},
+ {c:'Limonadas y sodas',groups:[
+  {t:'Limonadas',i:g(4000,['Frutos rojos','Limón jengibre','Maracuyá','Mango','Ananá'])},
+  {t:'Sodas italianas',i:g(4000,['Limón jengibre','Frutilla','Ananá','Maracuyá','Mango'])}
+ ]},
+ {c:'Licuados',groups:[{t:'Licuados',i:[['Frozen de frutilla',6500],['Frozen de ananá',6500],['Frozen de mango',6500],['Frozen de maracuyá',6500],['Licuado de banana',6500],['Licuado de frutilla',6500],['Licuado de chocolate',6500],['Banana frutilla',7000],['Mango maracuyá',7000],['Banana split',7500],['Coffee banana split',9000]]}]},
+ {c:'Cocktelería',groups:[{t:'Con alcohol',i:[['Chupito de la casa',3500],['Vermut Brix',7000],['Spicy ananá',9000],['Caipiriña clásica',9000],['Caipiriña de frutilla',9000],['Caipiriña de frutos rojos',9000],['Caipiriña de maracuyá',9000],['Caipi Brix',9000],['Caipiroska clásica',9000],['Caipiroska de frutilla',9000],['Caipiroska de frutos rojos',9000],['Caipiroska de maracuyá',9000],['Iced vodka frutilla',10000],['Iced vodka ananá',10000],['Iced vodka maracuyá',10000],['Daiquiri de frutilla',10000],['Daiquiri de mango',10000],['Daiquiri de ananá',10000],['Daiquiri de maracuyá',10000],['Elixir',12000],['Espresso Baileys',12000],['Boulevardier',12000],['Negroni',12000]]}]},
+ {c:'Repostería',groups:[{t:'Dulce',i:[['Cookie de vainilla con chips',4000],['Cookie de chocolate con chips',4000],['Cookie chocolate Oreo',4000],['Cookie red velvet',4000],['Cookie de pistacho',4000],['Alfajorcito de maicena',1000],['Alfajorcitos x 6',5700],['Alfajorcitos x 9',8700],['Alfajor de maicena',2200],['Budín de banana con chips',3900],['Budín de limón',3900],['Waffle dulce con banana',5000],['Box de cookies x 6',25000],['Box de cookies x 8',36000],['Box de cookies x 10',40000]]}]},
+ {c:'Panadería',groups:[{t:'Salado',i:[['Chipa x 3',3300],['Chipa x cuarto',6800],['Chipa x docena',10000],['Chipa rellena jamón y queso x 3',3300],['Chipa rellena x cuarto',7000],['Chipa rellena x docena',13400],['Pan de chipa x media docena',12000],['Pan de chipa x docena',23000],['Tostado de chipa jamón y queso',8000],['Tostado de chipa tomate y queso',8000],['Tostado de chipa jamón, queso, tomate y rúcula',9000],['Bagel jamón, queso y rúcula',8500],['Bagel queso, tomate y rúcula',8500],['Waffle jamón, queso y cheddar',6000],['Waffle tomate, queso y cheddar',5500]]}]},
+ {c:'Combos',groups:[{t:'Combos',i:[['Matcha latte + 2 chipas',6000],['Matcha latte + 2 alfajorcitos',6000],['Matcha latte + 2 mini cookies',8000],['Chocolatada + 2 chipas',6000],['Chocolatada + 2 alfajorcitos',6000],['Chocolatada + 2 mini cookies',6000],['Americano + 2 chipas',6500],['Americano + 2 alfajorcitos',6500],['Americano + 2 mini cookies',6500],['Capuchino + 2 chipas',7500],['Capuchino + 2 alfajorcitos',7500],['Capuchino + 2 mini cookies',7500],['Limonada + waffle salado',8500],['Limonada + waffle dulce',8500]]}]}
+];
+const $=s=>document.querySelector(s);
+const fmt=n=>'$'+n.toLocaleString('es-AR');
+let cat='Todo';
+const tabs=$('#tabs');
+['Todo',...MENU.map(m=>m.c)].forEach(n=>{const b=document.createElement('button');b.className='tab'+(n==='Todo'?' on':'');b.textContent=n;b.onclick=()=>{cat=n;[...tabs.children].forEach(x=>x.classList.toggle('on',x===b));render()};tabs.appendChild(b)});
+function render(){
+ const q=$('#q').value.trim().toLowerCase();let html='',any=false;
+ MENU.filter(m=>cat==='Todo'||m.c===cat).forEach(m=>{
+  m.groups.forEach(gr=>{
+   const its=gr.i.filter(x=>!q||(x[0]+' '+gr.t+' '+m.c).toLowerCase().includes(q));
+   if(!its.length)return;any=true;
+   html+=`<div class="group"><h3>${gr.t}<small>${m.c}</small></h3><div class="items">${its.map(x=>`<div class="item"><b>${x[0]}</b><em>${fmt(x[1])}</em></div>`).join('')}</div></div>`;
+  });
+ });
+ $('#menu').innerHTML=html;$('#empty').style.display=any?'none':'block';
+}
+$('#q').addEventListener('input',render);render();
+
+// progreso + subir
+const bar=$('#progress'),up=$('#up');
+function onScroll(){const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;bar.style.width=p+'%';up.classList.toggle('show',h.scrollTop>500)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+// menú móvil
+const links=$('#links');
+$('#burger').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+// contacto flotante
+const fab=$('#fab'),fm=$('#fabm');
+fab.onclick=()=>{const o=fm.classList.toggle('open');fab.setAttribute('aria-expanded',o);fab.textContent=o?'✕':'💬'};
+document.addEventListener('click',e=>{if(!e.target.closest('.fab')){fm.classList.remove('open');fab.textContent='💬'}});
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
