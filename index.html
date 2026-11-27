@@ -117,11 +117,29 @@ nav a:hover::after{transform:scaleX(.45)}nav a.act::after{transform:scaleX(1)}
 iframe{width:100%;height:370px;border:0;border-radius:var(--rad);background:#fff}
 
 /* pie */
-footer{background:var(--ink);color:#e8e8f0;padding:34px 0;text-align:center;font-size:.95rem}
-footer .wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
-.pl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;font:800 1.2rem 'Bricolage Grotesque',sans-serif}.pl img{width:46px;border-radius:12px}
-footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
-.cr{font-size:.88rem}.cr a{display:inline-flex;align-items:center;gap:4px;color:var(--y);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+footer{position:relative;background:var(--ink);color:#e8e8f0;padding:56px 0 30px;font-size:.95rem}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--blue),var(--y),var(--o),var(--r))}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;text-align:left}
+.ft h4{font:800 1.05rem 'Bricolage Grotesque',sans-serif;color:var(--y);margin-bottom:12px}
+.ft p{max-width:30ch;margin-bottom:16px;opacity:.85}.ft ul{display:grid;gap:8px}
+.ft li a,.ft .mp{text-decoration:none;opacity:.88;transition:color .2s,opacity .2s,padding .25s}.ft li a:hover{color:var(--y);opacity:1;padding-left:6px}
+.hh li{display:flex;justify-content:space-between;gap:14px;max-width:230px;border-bottom:1px dotted rgba(255,255,255,.25);padding-bottom:6px}.hh b{color:#fff}
+.pl{display:flex;align-items:center;gap:12px;font:800 1.5rem 'Bricolage Grotesque',sans-serif;margin-bottom:12px}.pl img{width:46px;border-radius:12px}
+.soc{display:flex;gap:12px}
+.soc a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid var(--y);color:var(--y);transition:background .25s,color .25s,transform .25s}
+.soc a:hover{background:var(--y);color:var(--ink);transform:translateY(-4px) rotate(-8deg)}
+.fbot{margin-top:38px;padding-top:22px;border-top:1px solid rgba(255,255,255,.15);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.cp{opacity:.7;font-size:.85rem}
+.cr{display:inline-flex;align-items:center;gap:10px;font-size:.9rem}
+.cr a{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:2px solid var(--y);color:var(--y);font-weight:700;text-decoration:none;transition:color .3s,transform .3s}
+.cr a::before{content:"";position:absolute;inset:0;background:var(--y);transform:translateY(101%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.cr a::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:brillo 4.5s ease-in-out infinite;z-index:-1}
+@keyframes brillo{0%,55%{left:-60%}100%{left:140%}}
+.cr a svg{transition:transform .35s}
+.cr a:hover,.cr a:focus-visible{color:var(--ink);transform:translateY(-3px) rotate(-1.5deg)}.cr a:hover::before,.cr a:focus-visible::before{transform:none}
+.cr a:hover svg{transform:translate(3px,-3px) scale(1.25)}
+@media(max-width:860px){.ft{grid-template-columns:1fr 1fr;gap:30px 20px}.ft>div:first-child{grid-column:1/-1}.fbot{flex-direction:column;text-align:center;justify-content:center}footer{padding:44px 0 104px}}
+@media(max-width:420px){.ft{grid-template-columns:1fr}}
 
 /* dock flotante */
 .dock{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s}
@@ -166,7 +184,7 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
  .extra{display:flex;margin-top:10px}
  .hor{max-width:none;margin:18px 0 26px}.vg{gap:30px}
  .visita .acc{flex-direction:column}.visita .acc .btn{width:100%}iframe{height:270px}
- footer{padding:40px 0 104px}footer .wrap{gap:12px}
+
 }
 @media(max-width:480px){.pedir span{display:none}.pedir{width:52px;padding:0;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.prog{display:none}}
@@ -240,7 +258,7 @@ mark{background:linear-gradient(var(--o),var(--o)) no-repeat 0 92%/100% 38%;colo
   <h1>Despertamos la ciudad.</h1>
   <div class="mkw" style="margin-top:12px"><span class="mk">Y de paso, a vos también.</span></div>
   <p class="lead">Acá el cambio no se espera. Se prepara, se huele, se toma. Café de especialidad, cocktelería, cookies y chipa.</p>
-  <div class="acc"><a class="btn b-n" href="#carta">Ver la carta</a><a class="btn b-line" href="https://menu.fu.do/brixcafe/qr-menu" target="_blank" rel="noopener">Pedir online</a></div>
+  <div class="acc"><a class="btn b-n" href="#carta">Ver la carta</a><a class="btn b-line" href="#visitanos">Cómo llegar</a></div>
  </div>
  <div class="col">
   <figure class="fo f1"><img src="cookies.jpg" alt="Las cookies Brix: pistacho, red velvet, chocolate, limón jengibre y vainilla" fetchpriority="high"></figure>
@@ -274,7 +292,7 @@ mark{background:linear-gradient(var(--o),var(--o)) no-repeat 0 92%/100% 38%;colo
  <div class="dg">
   <article class="card rv"><img src="cookies.jpg" alt="Cookies Brix" loading="lazy"><div><h3>Las cookies Brix</h3><p>Pistacho, red velvet, chocolate, limón jengibre y vainilla. No duran ni 5 minutos, y honestamente, te entendemos.</p></div></article>
   <article class="card rv"><img src="rueda.jpg" alt="Rueda de lattes Brix" loading="lazy"><div><h3>La rueda de lattes</h3><p>Matcha, caramel, dulce de leche, velvet, mundial, dorado, split y choco latte. Cada sabor, una experiencia. ¿Cuál es tu favorito hoy?</p></div></article>
-  <article class="box rv"><span class="script" style="color:var(--r)">Para regalar o compartir</span><h3>Boxes de cookies</h3><ul><li><span>Box x 6</span><b>$25.000</b></li><li><span>Box x 8</span><b>$36.000</b></li><li><span>Box x 10</span><b>$40.000</b></li></ul><a class="btn b-n" href="https://menu.fu.do/brixcafe/qr-menu" target="_blank" rel="noopener">Pedir online</a></article>
+  <article class="box rv"><span class="script" style="color:var(--r)">Para regalar o compartir</span><h3>Boxes de cookies</h3><ul><li><span>Box x 6</span><b>$25.000</b></li><li><span>Box x 8</span><b>$36.000</b></li><li><span>Box x 10</span><b>$40.000</b></li></ul><a class="btn b-n" href="https://www.instagram.com/brixcafeteria/" target="_blank" rel="noopener">Pedilo por Instagram</a></article>
  </div>
 </div></section>
 
@@ -329,15 +347,18 @@ mark{background:linear-gradient(var(--o),var(--o)) no-repeat 0 92%/100% 38%;colo
 </main>
 
 <footer><div class="wrap">
- <div class="pl"><img src="logo.png" alt=""><span>Brix · Café de especialidad</span></div>
- <span>Av. Lope de Vega 3136, CABA</span>
- <a href="https://www.instagram.com/brixcafeteria/" target="_blank" rel="noopener">@brixcafeteria</a>
- <span class="cp">© 2026 Brix Cafetería de Especialidad</span>
- <span class="cr">Maqueta creada por <a href="https://wa.me/5491135679728?text=Hola%20Diego!%20Vi%20la%20maqueta%20de%20Brix" target="_blank" rel="noopener">Diego Zarrelli<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></span>
+ <div class="ft">
+  <div><div class="pl"><img src="logo.png" alt="" width="46" height="46"><span>Brix</span></div><p>Café de especialidad, cocktelería, cookies y chipa. Despertamos la ciudad.</p>
+   <div class="soc"><a href="https://www.instagram.com/brixcafeteria/" target="_blank" rel="noopener" aria-label="Instagram de Brix"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="mailto:brixcafeteria@gmail.com" aria-label="Escribinos por mail"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a></div></div>
+  <div><h4>Horarios</h4><ul class="hh"><li><span>Lun a vie</span><b>8 a 20</b></li><li><span>Sábados</span><b>9 a 20</b></li><li><span>Domingos</span><b>Cerrado</b></li></ul></div>
+  <div><h4>Visitanos</h4><ul><li class="mp">Av. Lope de Vega 3136<br>CABA</li><li><a href="https://www.google.com/maps/dir/?api=1&destination=Av.+Lope+de+Vega+3136,+CABA,+Argentina" target="_blank" rel="noopener">Cómo llegar</a></li><li><a href="https://www.instagram.com/brixcafeteria/" target="_blank" rel="noopener">@brixcafeteria</a></li></ul></div>
+  <div><h4>Explorá</h4><ul><li><a href="#carta">Carta</a></li><li><a href="#destacados">Destacados</a></li><li><a href="#experiencias">Más que café</a></li><li><a href="#resenas">Reseñas</a></li></ul></div>
+ </div>
+ <div class="fbot"><span class="cp">© 2026 Brix Cafetería de Especialidad</span>
+  <span class="cr">Maqueta creada por <a href="https://wa.me/5491135679728?text=Hola%20Diego!%20Vi%20la%20maqueta%20de%20Brix" target="_blank" rel="noopener">Diego Zarrelli<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></span></div>
 </div></footer>
 
 <div class="dock" id="dock">
- <a class="pedir" href="https://menu.fu.do/brixcafe/qr-menu" target="_blank" rel="noopener" aria-label="Pedir online"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Pedir online</span></a>
  <button class="up" id="up" type="button" aria-label="Volver arriba"><svg class="rg" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle class="bg" cx="26" cy="26" r="22"/><circle class="fg" cx="26" cy="26" r="22"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </div>
 
