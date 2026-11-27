@@ -94,9 +94,10 @@ nav a:hover::after{transform:scaleX(.45)}nav a.act::after{transform:scaleX(1)}
 /* destacados */
 .dest{background:var(--navy);color:#fff;border-radius:46px;margin:0 12px}
 .dest h2{color:#fff}.dest .script{color:var(--y)}
-.dg{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
-.card{background:#fff;color:var(--ink);border-radius:var(--rad);overflow:hidden}
-.card div{padding:22px 24px 28px}.card h3{font-size:1.6rem;color:var(--navy);margin-bottom:6px}
+.dg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:30px}
+.dg .card:nth-child(2){grid-row:1/3;grid-column:2}
+.card{display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:var(--rad);overflow:hidden}
+.card div{padding:22px 24px 28px;flex:1}.card h3{font-size:1.6rem;color:var(--navy);margin-bottom:6px}
 
 /* experiencias */
 .eg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -144,8 +145,8 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
  section{padding:64px 0}body{font-size:16px}
  .wrap{width:calc(100% - 48px)}
  h2{margin-bottom:12px}.sub{margin-bottom:26px}
- .nav{flex-direction:column;align-items:stretch;gap:0;height:auto;padding-top:8px}.brand{padding-bottom:2px}.brand img{width:36px;height:36px}
- nav{width:100%;justify-content:space-between;gap:0;font-size:clamp(.76rem,3.5vw,.84rem)}nav a{padding:11px 2px 12px}
+ .brand img{width:36px;height:36px}
+
  .hero{padding:32px 0 64px}.hg,.dg{grid-template-columns:1fr;gap:34px}
  .estado{margin-bottom:20px}
  .hero h1{font-size:clamp(2.9rem,13.5vw,4.2rem)}
@@ -153,8 +154,8 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
  .hero p.lead{max-width:none;margin:22px 0 28px}
  .hero .acc{flex-direction:column;gap:12px}.hero .acc .btn{width:100%}
  .col{max-width:380px;width:100%;margin:6px auto 0;padding-bottom:116%}.lg{width:72px;height:72px}
- .fr{display:grid;grid-template-columns:1fr;gap:0;padding:4px 0}
- .fr span{padding:12px 0;font-size:.95rem;border-top:1px solid rgba(27,27,42,.2)}.fr span:first-child{border-top:0}
+
+
  .carta{grid-template-columns:1fr;gap:18px}.side{position:static}
  .tabs{flex-direction:row;overflow-x:auto;gap:8px;padding:2px 24px 8px;margin-inline:-24px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
  .tab{white-space:nowrap;border:2px solid var(--navy);gap:8px;padding:9px 16px}
@@ -169,18 +170,71 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
 }
 @media(max-width:480px){.pedir span{display:none}.pedir{width:52px;padding:0;justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}.prog{display:none}}
+
+/* franja animada */
+.franja{background:var(--y);color:var(--ink);border-block:2px solid var(--ink);transform:rotate(-1deg);width:104%;margin:-16px -2% 0;position:relative;z-index:3;overflow:hidden;padding:13px 0;white-space:nowrap;font-weight:700}
+.fr-in{display:inline-flex;width:max-content;animation:marq 34s linear infinite}.franja:hover .fr-in{animation-play-state:paused}
+.fr-in>div{display:flex;flex:none}.fr-in span{display:inline-flex;align-items:center}.fr-in span::after{content:"✦";margin:0 28px;color:var(--o)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.hero,.dest,.resenas{position:relative}
+.est{position:absolute;width:var(--s,28px);height:var(--s,28px);pointer-events:none;animation:tw 3.2s ease-in-out infinite;z-index:1}
+@keyframes tw{0%,100%{transform:scale(.7) rotate(0);opacity:.55}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+.burger{display:none}
+/* boxes */
+.box{background:var(--y);color:var(--ink);border-radius:var(--rad);padding:28px 26px;display:flex;flex-direction:column;justify-content:center;gap:12px;align-items:flex-start}
+.box .script{margin:0;font-size:1.6rem}.box h3{font-size:1.9rem;color:var(--navy)}
+.box ul{width:100%}.box li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:2px dotted rgba(27,27,42,.35);font-weight:500}.box li b{font-family:'Bricolage Grotesque',sans-serif}
+@media(hover:hover){.xc{transition:transform .35s,box-shadow .35s}.xc:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:10px 12px 0 var(--navy)}.xc img{transition:transform .6s}.xc:hover img{transform:scale(1.07)}}
+/* reseñas */
+.rs-top{display:grid;grid-template-columns:.7fr 1.3fr;gap:44px;align-items:center;margin-bottom:34px}
+.nota-g{text-align:center}.nota-g small{display:block;font-weight:700}
+.num-g{font:800 clamp(5.5rem,14vw,9rem)/.9 'Bricolage Grotesque',sans-serif;color:var(--navy)}
+.estr{color:var(--o);font-size:2rem;letter-spacing:.1em}.estr span{display:inline-block}
+.js .nota-g.in .estr span{animation:pop .55s calc(var(--k)*.12s + .3s) both}
+@keyframes pop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.35) rotate(8deg)}100%{transform:scale(1)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
+.chip{border:2px solid var(--navy);color:var(--navy);background:#fff;font:700 1rem 'DM Sans',sans-serif;padding:9px 18px;border-radius:999px;cursor:pointer;transition:transform .25s,background .2s,color .2s}
+.chip:nth-child(2n){background:var(--sky)}.chip:nth-child(3n){background:var(--y)}
+.chip:hover{transform:translateY(-4px) rotate(-2deg)}.chip[aria-pressed="true"]{background:var(--navy);color:#fff;transform:scale(1.08)}
+.hint{font-size:.9rem;color:#667}
+.carr{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 4px 26px;scrollbar-width:none}.carr::-webkit-scrollbar{display:none}
+.rw{flex:0 0 min(340px,82vw);scroll-snap-align:start;border-radius:28px;padding:30px 26px 24px;position:relative;rotate:var(--r,0deg);transition:rotate .4s,scale .4s,opacity .4s,filter .4s,box-shadow .4s;box-shadow:0 10px 26px rgba(15,42,122,.12);display:flex;flex-direction:column;gap:14px;border:2px solid var(--navy)}
+.w1{background:var(--y);--r:-1.6deg}.w2{background:#fff;--r:1.2deg}.w3{background:var(--sky);--r:-1deg}.w4{background:#FFD6BF;--r:1.5deg}
+@media(hover:hover){.rw:hover{rotate:0deg;scale:1.04;box-shadow:0 18px 36px rgba(15,42,122,.22)}}
+.rw::before{content:"“";position:absolute;top:-6px;right:20px;font:800 7rem/1 'Bricolage Grotesque',sans-serif;color:var(--navy);opacity:.18;animation:flota 3.5s ease-in-out infinite alternate}
+@keyframes flota{to{transform:translateY(-8px)}}
+.rw .s{color:var(--o);letter-spacing:.12em;font-size:1.1rem}.rw q{quotes:none;font-size:1.08rem;line-height:1.5;font-weight:500}
+.rw footer{background:none;padding:0;margin-top:auto;text-align:left;display:block;font-size:.92rem;color:var(--ink)}.rw footer b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem}
+.rw.dim{opacity:.3;filter:grayscale(.5);scale:.95}
+mark{background:linear-gradient(var(--o),var(--o)) no-repeat 0 92%/100% 38%;color:inherit;padding:0 2px}
+.js mark{background-size:0 38%;transition:background-size .9s .5s}.js .carr.in mark{background-size:100% 38%}
+.flechas{display:flex;gap:12px;justify-content:center}
+.flecha{width:50px;height:50px;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:1.3rem;cursor:pointer;transition:transform .2s,background .2s,color .2s}.flecha:hover{background:var(--navy);color:#fff;transform:scale(1.1)}
+@media(max-width:860px){
+ .nav{height:62px}
+ .burger{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-size:1.3rem;cursor:pointer}
+ nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:2px solid var(--navy);padding:6px 24px 18px;font-size:1.1rem;display:none;box-shadow:0 14px 24px rgba(15,42,122,.18)}
+ nav.open{display:flex}nav a{padding:15px 0;border-bottom:1px solid rgba(15,42,122,.15)}nav a::after{display:none}nav a.act{color:var(--o)}
+ .franja{font-size:.95rem;padding:11px 0;margin-top:-12px}
+ .dg{grid-template-rows:auto}.dg .card:nth-child(2){grid-row:auto;grid-column:auto}
+ .rs-top{grid-template-columns:minmax(0,1fr);gap:26px}.num-g{font-size:clamp(5rem,26vw,7rem)}.chips{gap:8px}.chip{padding:8px 14px;font-size:.95rem}
+ .carr{margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px;gap:14px}.rw{flex-basis:80vw;rotate:0deg;padding:26px 22px 20px}.flechas{display:none}
+}
+@media(prefers-reduced-motion:reduce){.franja{white-space:normal;transform:none}.fr-in{width:auto;flex-wrap:wrap;justify-content:center}.fr-in>div+div{display:none}.fr-in>div{flex-wrap:wrap;justify-content:center}.js mark{background-size:100% 38%}}
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="est" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></symbol></svg>
 <div class="prog" aria-hidden="true"></div>
 <header class="top"><div class="wrap nav">
  <a class="brand" href="#inicio" aria-label="Brix, inicio"><img src="logo.png" alt="Logo de Brix" width="44" height="44">Brix</a>
- <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#destacados">Destacados</a><a href="#experiencias">Más que café</a><a href="#visitanos">Cómo llegar</a></nav>
+ <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+ <nav id="menu" aria-label="Principal"><a href="#carta">Carta</a><a href="#destacados">Destacados</a><a href="#experiencias">Más que café</a><a href="#resenas">Reseñas</a><a href="#visitanos">Cómo llegar</a></nav>
 </div></header>
 
 <main>
-<div class="hero" id="inicio"><div class="wrap hg">
+<div class="hero" id="inicio"><svg class="est" viewBox="0 0 24 24" style="top:9%;left:4%;--s:30px;color:var(--y);animation-delay:0s" aria-hidden="true"><use href="#est"/></svg><svg class="est" viewBox="0 0 24 24" style="top:46%;left:47%;--s:22px;color:var(--r);animation-delay:1s" aria-hidden="true"><use href="#est"/></svg><svg class="est" viewBox="0 0 24 24" style="top:7%;right:6%;--s:34px;color:var(--blue);animation-delay:.5s" aria-hidden="true"><use href="#est"/></svg><div class="wrap hg">
  <div>
   <div class="estado" id="estado"><i></i><span id="est-t">Lunes a viernes de 8 a 20 hs</span></div>
   <h1>Despertamos la ciudad.</h1>
@@ -195,10 +249,9 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
  </div>
 </div></div>
 
-<div class="franja"><div class="wrap fr">
- <span>📍 Av. Lope de Vega 3136, CABA</span>
- <span>🕗 Lun a vie 8 a 20 · Sáb 9 a 20</span>
- <span>🍪 Cookies desde $4.000</span>
+<div class="franja" role="note" aria-label="Dirección y horarios"><div class="fr-in">
+ <div><span>📍 Av. Lope de Vega 3136, CABA</span><span>🕗 Lun a vie 8 a 20 · Sáb 9 a 20</span><span>🍪 Cookies desde $4.000</span><span>☕ Café de especialidad</span></div>
+ <div aria-hidden="true"><span>📍 Av. Lope de Vega 3136, CABA</span><span>🕗 Lun a vie 8 a 20 · Sáb 9 a 20</span><span>🍪 Cookies desde $4.000</span><span>☕ Café de especialidad</span></div>
 </div></div>
 
 <section id="carta"><div class="wrap">
@@ -216,11 +269,12 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
  </div>
 </div></section>
 
-<section id="destacados" class="dest"><div class="wrap">
+<section id="destacados" class="dest"><div class="wrap"><svg class="est" viewBox="0 0 24 24" style="top:-6px;right:5%;--s:34px;color:var(--y);animation-delay:0s" aria-hidden="true"><use href="#est"/></svg><svg class="est" viewBox="0 0 24 24" style="bottom:-4px;left:7%;--s:26px;color:var(--r);animation-delay:.8s" aria-hidden="true"><use href="#est"/></svg>
  <span class="script rv">Lo que no puede faltar</span><h2 class="rv">Dos clásicos de la casa</h2>
  <div class="dg">
   <article class="card rv"><img src="cookies.jpg" alt="Cookies Brix" loading="lazy"><div><h3>Las cookies Brix</h3><p>Pistacho, red velvet, chocolate, limón jengibre y vainilla. No duran ni 5 minutos, y honestamente, te entendemos.</p></div></article>
   <article class="card rv"><img src="rueda.jpg" alt="Rueda de lattes Brix" loading="lazy"><div><h3>La rueda de lattes</h3><p>Matcha, caramel, dulce de leche, velvet, mundial, dorado, split y choco latte. Cada sabor, una experiencia. ¿Cuál es tu favorito hoy?</p></div></article>
+  <article class="box rv"><span class="script" style="color:var(--r)">Para regalar o compartir</span><h3>Boxes de cookies</h3><ul><li><span>Box x 6</span><b>$25.000</b></li><li><span>Box x 8</span><b>$36.000</b></li><li><span>Box x 10</span><b>$40.000</b></li></ul><a class="btn b-n" href="https://menu.fu.do/brixcafe/qr-menu" target="_blank" rel="noopener">Pedir online</a></article>
  </div>
 </div></section>
 
@@ -234,6 +288,27 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
   <article class="xc x4"><figure><img src="brix-box-cookies.jpg" alt="Box de cookies Brix: red velvet, vainilla y chocolate" width="600" height="750"></figure><div><h3>Box a tu medida</h3><p>Armá tu box de cookies para regalar o compartir. Pedilo por Instagram o WhatsApp.</p></div></article>
  </div>
  <p class="extra rv">☕ Filtrados en barra para 2 personas, con reserva de horario.</p>
+</div></section>
+
+<section id="resenas" class="resenas"><div class="wrap">
+ <svg class="est" viewBox="0 0 24 24" style="top:3%;right:3%;--s:30px;color:var(--o);animation-delay:0s" aria-hidden="true"><use href="#est"/></svg><svg class="est" viewBox="0 0 24 24" style="bottom:4%;left:2%;--s:24px;color:var(--blue);animation-delay:1s" aria-hidden="true"><use href="#est"/></svg>
+ <div class="rs-top">
+  <div class="nota-g rv"><div class="num-g"><span id="num" data-to="4.9">4,9</span></div><div class="estr" role="img" aria-label="4,9 de 5 estrellas"><span style="--k:0">★</span><span style="--k:1">★</span><span style="--k:2">★</span><span style="--k:3">★</span><span style="--k:4">★</span></div><small>35 reseñas en Google</small></div>
+  <div>
+   <span class="script rv">Lo que dice la gente</span><h2 class="rv">Café que se recomienda solo</h2>
+   <p class="sub rv" style="margin-bottom:14px">Destacan el café de especialidad, los cócteles y sodas italianas, y la atención de las chicas.</p>
+   <div class="chips rv" id="chips" role="group" aria-label="Filtrar reseñas por tema"><button class="chip" type="button" data-t="cafe" aria-pressed="false">Café</button><button class="chip" type="button" data-t="atencion" aria-pressed="false">Atención</button><button class="chip" type="button" data-t="caramel" aria-pressed="false">Latte caramel</button><button class="chip" type="button" data-t="sodas" aria-pressed="false">Sodas italianas</button><button class="chip" type="button" data-t="tragos" aria-pressed="false">Tragos</button></div>
+   <p class="hint rv">Tocá una palabra y mirá qué dicen sobre eso.</p>
+  </div>
+ </div>
+ <div class="carr" id="carr" tabindex="0" aria-label="Reseñas de Google">
+  <article class="rw w1" data-tags="cafe atencion"><div class="s" aria-label="5 de 5 estrellas">★★★★★</div><q>Una experiencia única. Pedimos tostado de chipa y tostado waffle, café de especialidad con caramelo y un <mark>capuchino espectacular</mark>. Nos contaron de dónde viene el café que preparan <mark>con tanto amor</mark>.</q><footer><b>Noelia P.</b>Reseña en Google · hace 2 meses</footer></article>
+  <article class="rw w2" data-tags="cafe caramel sodas tragos atencion"><div class="s" aria-label="5 de 5 estrellas">★★★★★</div><q>El <mark>latte caramel</mark> es un viaje de ida. Me volví fan número 1 de las <mark>sodas italianas</mark>, y el spicy con ananá me voló la cabeza. La atención de las chicas no es de 10, es de 20.</q><footer><b>Cliente en Google</b>Reseña en Google · hace 7 meses</footer></article>
+  <article class="rw w3" data-tags="cafe atencion"><div class="s" aria-label="5 de 5 estrellas">★★★★★</div><q>10/10. La atención de las dos chicas es genial. Pidan el <mark>latte red velvet calentito</mark>, y el americano doble: el grano que usan es de otro mundo.</q><footer><b>Cliente en Google</b>Reseña en Google</footer></article>
+  <article class="rw w4" data-tags="cafe atencion"><div class="s" aria-label="5 de 5 estrellas">★★★★★</div><q><mark>Excelente atención</mark>, atendido directo por sus dueñas. Si querés un buen café, visitá Brix: su aroma te enamora y nunca más tomás otro que no sea de especialidad.</q><footer><b>Cliente en Google</b>Reseña en Google · hace 2 meses</footer></article>
+ </div>
+ <div class="flechas"><button class="flecha" type="button" id="prev" aria-label="Reseña anterior">←</button><button class="flecha" type="button" id="next" aria-label="Reseña siguiente">→</button></div>
+ <div class="acc rv" style="justify-content:center;margin-top:24px"><a class="btn b-n" href="https://www.google.com/maps/place/Brix+Cafeteria+de+especialidad+al+paso/data=!4m2!3m1!1s0x0:0x76f4d80cac79b358?sa=X&amp;ved=1t:2428&amp;ictx=111" target="_blank" rel="noopener">Ver las 35 reseñas en Google</a></div>
 </div></section>
 
 <section id="visitanos" class="visita"><div class="wrap">
@@ -339,6 +414,37 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
   Object.keys(L).forEach(function(k){var s=document.getElementById(k);if(s)so.observe(s)});
  }else rv.forEach(function(el){el.classList.add('in')});
  render(false);
+})();
+</script>
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)},reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fino=matchMedia('(pointer:fine)').matches;
+ var bg=$('#burger'),mn=$('#menu');
+ function cl(){mn.classList.remove('open');bg.setAttribute('aria-expanded','false');bg.textContent='☰'}
+ bg.onclick=function(){var o=!mn.classList.contains('open');mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'✕':'☰'};
+ mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',cl)});
+ addEventListener('keydown',function(e){if(e.key==='Escape')cl()});
+ var carr=$('#carr'),cards=[].slice.call(carr.children),chips=[].slice.call(document.querySelectorAll('.chip')),act=null,pa=false;
+ function mv(d){var fin=carr.scrollLeft+carr.clientWidth>=carr.scrollWidth-4;if(d>0&&fin)carr.scrollTo({left:0,behavior:reduce?'auto':'smooth'});else carr.scrollBy({left:d*(cards[0].getBoundingClientRect().width+20),behavior:reduce?'auto':'smooth'})}
+ $('#prev').onclick=function(){mv(-1)};$('#next').onclick=function(){mv(1)};
+ carr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();mv(1)}if(e.key==='ArrowLeft'){e.preventDefault();mv(-1)}});
+ chips.forEach(function(ch){ch.addEventListener('click',function(){
+  act=act===ch.dataset.t?null:ch.dataset.t;var first=null;
+  chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.t===act)});
+  cards.forEach(function(c){var ok=!act||c.dataset.tags.split(' ').indexOf(act)>-1;c.classList.toggle('dim',!ok);if(ok&&!first)first=c});
+  if(act&&first)carr.scrollTo({left:first.offsetLeft-carr.offsetLeft,behavior:reduce?'auto':'smooth'});
+ })});
+ if(!reduce){['pointerenter','focusin','touchstart'].forEach(function(e){carr.addEventListener(e,function(){pa=true})});['pointerleave','focusout'].forEach(function(e){carr.addEventListener(e,function(){pa=false})});
+  setInterval(function(){if(!pa&&!act&&!document.hidden){var r=carr.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)mv(1)}},5000)}
+ var num=$('#num'),ng=$('.nota-g');
+ function count(){if(reduce)return;var t0=null;function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400);num.textContent=(4.9*(1-Math.pow(1-k,3))).toFixed(1).replace('.',',');if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+ if('IntersectionObserver'in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');if(x.target===ng)count();io.unobserve(x.target)}})},{threshold:.2});io.observe(carr);io.observe(ng);
+ }else{carr.classList.add('in');ng.classList.add('in')}
+ setTimeout(function(){carr.classList.add('in')},3000);
+ if(fino&&!reduce)document.querySelectorAll('.btn').forEach(function(b){
+  b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.translate=((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px '+((e.clientY-r.top-r.height/2)*.28).toFixed(1)+'px'});
+  b.addEventListener('pointerleave',function(){b.style.translate=''})});
 })();
 </script>
 </body>
