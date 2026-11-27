@@ -14,8 +14,9 @@
 <style>
 :root{--navy:#0F2A7A;--blue:#2F6BE0;--sky:#DCE8FF;--y:#FFD60A;--o:#FF7A1A;--r:#EF3E36;--cream:#FFF8EC;--ink:#1b1b2a;--rad:24px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;font-size:17px;overflow-x:hidden}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%;overflow-x:clip}
+@media(min-width:861px){html{scroll-behavior:smooth}}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;font-size:17px;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}a{color:inherit}ul{list-style:none}
 h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.02;letter-spacing:-.025em}
 :focus-visible{outline:3px solid var(--o);outline-offset:3px;border-radius:6px}
@@ -32,7 +33,7 @@ h2{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:800;color:var(--navy);margin-b
 
 /* progreso + header */
 .prog{position:fixed;top:0;left:0;right:0;height:5px;z-index:60;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--blue),var(--y),var(--o),var(--r));pointer-events:none}
-header.top{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--navy);border-bottom:2px solid var(--navy);transition:box-shadow .3s}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.98);color:var(--navy);border-bottom:2px solid var(--navy);transition:box-shadow .3s}
 header.top.sc{box-shadow:0 8px 24px rgba(15,42,122,.15)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.35rem 'Bricolage Grotesque',sans-serif}
@@ -279,10 +280,23 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
  }
  $('#q').addEventListener('input',function(){render(false)});
  // progreso, header, parallax, dock
- var bar=$('.prog'),hd=$('header.top'),f1=$('.f1'),dock=$('#dock'),root=document.documentElement,tk=false;
- function sc(){var y=pageYOffset,h=root.scrollHeight-innerHeight,p=h>0?Math.min(1,y/h).toFixed(4):0;root.style.setProperty('--p',p);bar.style.setProperty('--p',p);hd.classList.toggle('sc',y>10);dock.classList.toggle('v',y>500);if(f1&&!reduce&&y<900)root.style.setProperty('--py',(y*-.05).toFixed(1)+'px');tk=false}
+ var bar=$('.prog'),hd=$('header.top'),col=$('.col'),ring=$('.rg .fg'),dock=$('#dock'),root=document.documentElement,tk=false;
+ function sc(){var y=pageYOffset,h=root.scrollHeight-innerHeight,p=h>0?Math.min(1,y/h).toFixed(4):0;
+  bar.style.setProperty('--p',p);ring.style.setProperty('--p',p);
+  hd.classList.toggle('sc',y>10);dock.classList.toggle('v',y>500);
+  if(col&&!reduce&&y<900)col.style.setProperty('--py',(y*-.05).toFixed(1)+'px');
+  tk=false}
  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(sc)}},{passive:true});sc();
- $('#up').onclick=function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})};
+ $('#up').onclick=function(){
+  if(reduce){scrollTo(0,0);return}
+  var s=pageYOffset,t0=performance.now(),d=650;
+  root.style.scrollBehavior='auto';
+  requestAnimationFrame(function st(t){
+   var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);
+   scrollTo(0,s*(1-e));
+   if(k<1)requestAnimationFrame(st);else root.style.scrollBehavior='';
+  });
+ };
  // estado abierto/cerrado
  var D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
  function dur(n){var h=Math.floor(n/60),m=n%60;return h?h+' h'+(m?' '+m+' min':''):m+' min'}
