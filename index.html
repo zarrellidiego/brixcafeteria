@@ -101,8 +101,8 @@ nav a:hover::after{transform:scaleX(.45)}nav a.act::after{transform:scaleX(1)}
 /* experiencias */
 .eg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .xc{display:flex;flex-direction:column;background:#fff;border:2px solid var(--navy);border-radius:var(--rad);overflow:hidden;box-shadow:6px 6px 0 var(--navy)}
-.xc figure{aspect-ratio:4/5;overflow:hidden;background:var(--sky)}
-.xc img{width:100%;height:100%;object-fit:cover}
+.xc figure{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--sky)}
+.xc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .xc>div{padding:18px 20px 22px;border-top:5px solid var(--o);flex:1}
 .xc h3{font-size:1.4rem;color:var(--navy);margin-bottom:6px}.xc p{font-size:.95rem}
 .x1>div{border-top-color:var(--r)}.x2>div{border-top-color:var(--blue)}.x3>div{border-top-color:var(--o)}.x4>div{border-top-color:var(--y)}
@@ -227,11 +227,11 @@ footer a:hover{color:var(--y)}.cp{opacity:.7;font-size:.85rem}
 <section id="experiencias"><div class="wrap">
  <span class="script rv">Más que una taza</span><h2 class="rv">Para aprender, brindar y llevar</h2>
  <p class="sub rv">Seguinos en Instagram para ver talleres y novedades.</p>
- <div class="eg rv">
-  <article class="xc x1"><figure><img src="img/brix-cocktails.jpg" alt="Brindis con cuatro tragos de la barra de Brix" width="600" height="750" loading="lazy"></figure><div><h3>Cocktelería</h3><p>Caipiriñas, caipiroskas, daiquiris, vermut de la casa y clásicos.</p></div></article>
-  <article class="xc x2"><figure><img src="img/brix-taller.jpg" alt="Flyer del taller gratuito Introducción a los sabores del café" width="600" height="754" loading="lazy"></figure><div><h3>Talleres</h3><p>Sabores del café y más, con fechas nuevas todo el tiempo.</p></div></article>
-  <article class="xc x3"><figure><img src="img/brix-cafe-galleta.jpg" alt="Café Brix para llevar con una cookie de chocolate" width="600" height="750" loading="lazy"></figure><div><h3>Llevate algo</h3><p>Cookies, chipa y alfajorcitos, para tomar ahí o llevar.</p></div></article>
-  <article class="xc x4"><figure><img src="img/brix-box-cookies.jpg" alt="Box de cookies Brix: red velvet, vainilla y chocolate" width="600" height="750" loading="lazy"></figure><div><h3>Box a tu medida</h3><p>Armá tu box de cookies para regalar o compartir. Pedilo por Instagram o WhatsApp.</p></div></article>
+ <div class="eg">
+  <article class="xc x1"><figure><img src="brix-cocktails.jpg" alt="Brindis con cuatro tragos de la barra de Brix" width="600" height="750"></figure><div><h3>Cocktelería</h3><p>Caipiriñas, caipiroskas, daiquiris, vermut de la casa y clásicos.</p></div></article>
+  <article class="xc x2"><figure><img src="brix-taller.jpg" alt="Flyer del taller gratuito Introducción a los sabores del café" width="600" height="754"></figure><div><h3>Talleres</h3><p>Sabores del café y más, con fechas nuevas todo el tiempo.</p></div></article>
+  <article class="xc x3"><figure><img src="brix-cafe-galleta.jpg" alt="Café Brix para llevar con una cookie de chocolate" width="600" height="750"></figure><div><h3>Llevate algo</h3><p>Cookies, chipa y alfajorcitos, para tomar ahí o llevar.</p></div></article>
+  <article class="xc x4"><figure><img src="brix-box-cookies.jpg" alt="Box de cookies Brix: red velvet, vainilla y chocolate" width="600" height="750"></figure><div><h3>Box a tu medida</h3><p>Armá tu box de cookies para regalar o compartir. Pedilo por Instagram o WhatsApp.</p></div></article>
  </div>
  <p class="extra rv">☕ Filtrados en barra para 2 personas, con reserva de horario.</p>
 </div></section>
